@@ -4,11 +4,10 @@
 # found in the LICENSE file.
 
 set -euxo pipefail
+
+PREFIX="$1"
+
 make
 
-# clean up everything except for fsatrace and fsatrace.so
-mkdir tmp/
-mv * tmp/
-mv tmp/fsatrace .
-mv tmp/fsatrace.so .
-rm -rf tmp/
+cp fsatrace "$PREFIX"
+cp fsatrace.so "$PREFIX"

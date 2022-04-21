@@ -6,4 +6,5 @@ create {
             tag_pattern: "v%s"
         }
     }
+    build {}
 }
