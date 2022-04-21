@@ -7,7 +7,3 @@ create {
         }
     }
 }
-
-upload {
-    pkg_name_override: "fuchsia/fsatrace"
-}
