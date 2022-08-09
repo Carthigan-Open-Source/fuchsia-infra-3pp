@@ -13,6 +13,13 @@ trap "rm -rf $tempdir" EXIT
 
 cipd pkg-deploy "$pkg" -root "$tempdir"
 
+# TODO(olivernewman): The black prebuilts dynamically link against a version of
+# glibc that isn't available on the docker images used for verification by 3pp.
+if [[ "$(uname -s)" == "Linux" ]]; then
+  echo "Skipping verification on Linux due to potential glibc incompatibility"
+  exit 0
+fi
+
 black="$tempdir/black"
 
 unformatted="
