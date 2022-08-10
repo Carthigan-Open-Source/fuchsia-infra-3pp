@@ -12,5 +12,5 @@ DEPS="$2"
 
 ./configure
 
-make -j $(nproc) hexdump
+make -j $(nproc) LDFLAGS="-all-static" hexdump
 cp hexdump "$PREFIX"
