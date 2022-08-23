@@ -6,15 +6,40 @@
 import argparse
 import json
 import os
+import re
 import urllib.request
 
+def natural_sort_key(item):
+    """Convert a version number to a sorting key for natural ordering."""
+    # Split the input item into a list of words and numbers (ignore everything else).
+    # E.g. "6.0-pre2022:1" -> ("6", "0", "pre", "2022", "1")
+    tups = re.findall('[^\W\d_]|\d+', item)
+    # Convert all numbers to their integer representation in the output list, but
+    # keep words as is. For example (6, 0, "pre", 2022, 1)
+    # Python will naturally sort tuple items in ascending order.
+    return [int(tup) if tup.isdigit() else tup for tup in tups]
 
 def do_latest():
-  print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/bazelbuild/bazel/releases/latest'))
-      ['tag_name'])
+    """Retrieve tag of the latest pre-release to fetch."""
+    # Pre-release versions are needed for the Fuchsia SDK and platform build.
+    # To solve this, download the full list of tags as a JSON array of objects,
+    # whose 'name' field gives the tag. Sort by increasing natural order, and
+    # keep the last one.
+    tags = json.load(
+        urllib.request.urlopen('https://api.github.com/repos/bazelbuild/bazel/tags'))
+    tag_names = sorted([tag['name'] for tag in tags], key = natural_sort_key)
+    assert len(tag_names) > 0, 'Empty tags list?'
+    print(tag_names[-1])
+
+    # This codes get the latest official release tag directly instead. and is no
+    # longer used, at least for now. It may be re-enabled in the future once
+    # FUchsia's requirement are met by it.
+    #
+    # print(
+    #    json.load(
+    #        urllib.request.urlopen(
+    #            'https://api.github.com/repos/bazelbuild/bazel/releases/latest'))
+    #    ['tag_name'])
 
 
 _PLATFORMS = {
