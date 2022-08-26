@@ -1,0 +1,1 @@
+../buildifier/verify.sh

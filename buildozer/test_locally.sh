@@ -1,0 +1,1 @@
+../buildifier/test_locally.sh

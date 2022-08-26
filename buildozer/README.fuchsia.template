@@ -1,0 +1,8 @@
+Name: Buildozer
+URL: https://github.com/bazelbuild/buildtools/buildozer
+Version: @VERSION@
+License: Apache 2.0
+License File: LICENSE
+Upstream Git: https://github.com/bazelbuild/buildtools
+Description:
+A command-line refactoring tool for Bazel build files.

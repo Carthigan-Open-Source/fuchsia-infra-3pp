@@ -1,0 +1,8 @@
+Name: Buildifier
+URL: https://github.com/bazelbuild/buildtools/buildifier
+Version: @VERSION@
+License: Apache 2.0
+License File: LICENSE
+Upstream Git: https://github.com/bazelbuild/buildtools
+Description:
+A formatter for Bazel build files.
