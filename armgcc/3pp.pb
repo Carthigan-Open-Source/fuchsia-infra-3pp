@@ -3,10 +3,11 @@ create {
   source {
     script { name: "fetch.py" }
     unpack_archive: true
+    patch_version: "1"
   }
 
   package {
-    version_file: ".versions/arm-gcc-none-eabi.version"
+    version_file: ".versions/gcc-arm-none-eabi.version"
   }
 }
 
