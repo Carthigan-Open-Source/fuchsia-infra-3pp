@@ -4,7 +4,7 @@
 # different configs for the different platforms.
 
 create {
-  platform_re: "(linux|mac)-(amd64|arm64)"
+  platform_re: "linux-amd64|mac-(amd64|arm64)"
   source {
     script { name: "fetch.py" }
     unpack_archive: false
