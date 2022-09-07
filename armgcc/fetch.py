@@ -11,11 +11,12 @@ import re
 import sys
 import urllib.request
 
+# Check for new versions at the following URL:
+# https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
 # Change this line when a new version is released.
-_VERSION = '10.3-2021.10'
+_VERSION = '12.2.mpacbti-bet1'
 
-
-_URL = 'https://developer.arm.com/-/media/Files/downloads/gnu-rm/{version}/gcc-arm-none-eabi-{version}-{platform}{ext}'
+_URL = 'https://developer.arm.com/-/media/Files/downloads/gnu/{version}/binrel/arm-gnu-toolchain-{version}-{platform}-arm-none-eabi{ext}'
 
 
 def do_latest():
@@ -33,13 +34,13 @@ def get_download_url(version, platform):
     """Get URL of the given version and platform."""
 
     platform_part = {
-        'linux-amd64': 'x86_64-linux',
-        'linux-arm64': 'aarch64-linux',
-        'mac-amd64': 'mac',
-        'windows-amd64': 'win32',
+        'linux-amd64': 'x86_64',
+        'linux-arm64': 'aarch64',
+        'mac-amd64': 'darwin-x86_64',
+        'windows-amd64': 'mingw-w64-i686',
     }[platform]
 
-    ext = '.zip' if 'win' in platform else '.tar.bz2'
+    ext = '.zip' if 'win' in platform else '.tar.xz'
 
     url = _URL.format(version=version, platform=platform_part, ext=ext)
 
