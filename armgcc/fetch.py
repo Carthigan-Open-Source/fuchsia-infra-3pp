@@ -14,7 +14,7 @@ import urllib.request
 # Check for new versions at the following URL:
 # https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
 # Change this line when a new version is released.
-_VERSION = '12.2.mpacbti-bet1'
+_VERSION = '11.3.Rel1'
 
 _URL = 'https://developer.arm.com/-/media/Files/downloads/gnu/{version}/binrel/arm-gnu-toolchain-{version}-{platform}-arm-none-eabi{ext}'
 
