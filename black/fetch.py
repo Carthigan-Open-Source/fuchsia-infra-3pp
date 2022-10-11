@@ -13,13 +13,7 @@ import urllib.request
 def do_latest():
     metadata_url = "https://api.github.com/repos/psf/black/releases/latest"
     resp = json.load(urllib.request.urlopen(metadata_url))
-
-    # Release 22.8.0 didn't have a macos binary, so this is a temporary fix
-    # TODO(catduncan) remove when we've moved past 22.8.0.
-    if os.environ["_3PP_PLATFORM"] == "mac-amd64" and resp["tag_name"] == "22.8.0":
-        print("22.6.0")
-    else:
-        print(resp["tag_name"])
+    print(resp["tag_name"])
 
 
 def get_download_url(version, platform):
