@@ -11,7 +11,7 @@ import urllib.request
 
 # Set this to True to download the latest pre-releae verision of Bazel,
 # instead of the latest relesse.
-_USE_LATEST_PRERELEASE = False
+_USE_LATEST_PRERELEASE = True
 
 
 def natural_sort_key(item):
