@@ -9,9 +9,38 @@ import os
 import re
 import urllib.request
 
-# Set this to True to download the latest pre-releae verision of Bazel,
-# instead of the latest relesse.
-_USE_LATEST_PRERELEASE = True
+# NOTE: There are three potential sources for Bazel binaries:
+#
+# - The latest stable release (e.g. 5.3.2 currently), available from GitHub,
+#   and whose version is obtainable from the following API file:
+#
+#     https://api.github.com/repos/bazelbuild/bazel/releases/latest
+#
+# - The latest pre-release binary, which is also available from GitHub, and
+#   whose version is obtained by scanning the content of the following API file,
+#   then sorting the entries in "natural order":
+#
+#     https://api.github.com/repos/bazelbuild/bazel/tags
+#
+# - The release candidates, which are _not_ available from GitHub, but from
+#   releases.bazel.build instead, and which do not have an API file, and
+#   must be specified with explicit version/candidate name below.
+#
+# Which version is downloaded depends on the definition of the _BAZEL_VERSION
+# configuration variable below, which should be one of the following constants:
+_BAZEL_VERSION_LATEST_PRERELEASE = "latest-prerelease"
+_BAZEL_VERSION_LATEST_RELEASE = "latest-release"
+_BAZEL_VERSION_RELEASE_CANDIDATE = "6.0.0/rc4"  # Must be <version>/<candidate>
+
+# Which Bazel binary to download, see notes above.
+_BAZEL_VERSION = _BAZEL_VERSION_RELEASE_CANDIDATE
+
+# Consistency check.
+assert _BAZEL_VERSION in (
+    _BAZEL_VERSION_LATEST_PRERELEASE,
+    _BAZEL_VERSION_LATEST_RELEASE,
+    _BAZEL_VERSION_RELEASE_CANDIDATE,
+)
 
 
 def natural_sort_key(item):
@@ -25,9 +54,22 @@ def natural_sort_key(item):
     return [int(tup) if tup.isdigit() else tup for tup in tups]
 
 
+def get_release_candidate_version(bazel_version):
+    """Return (version, candidate) information from formatted version string."""
+    version, _, candidate = bazel_version.partition("/")
+    assert candidate, "Missing release candidate /<suffix> in: " + bazel_version
+    return version, candidate
+
+
 def do_latest():
     """Retrieve tag of the latest pre-release to fetch."""
-    if _USE_LATEST_PRERELEASE:
+    if _BAZEL_VERSION == _BAZEL_VERSION_RELEASE_CANDIDATE:
+        # A release candidate is only available from releases.bazel.build
+        # and there is no API file provided to list them, which forces the use
+        # of hard-coded version + candidate
+        version, candidate = get_release_candidate_version(_BAZEL_VERSION)
+        print(f"{version}{candidate}")
+    elif _BAZEL_VERSION == _BAZEL_VERSION_LATEST_PRERELEASE:
         # Pre-release versions are needed for the Fuchsia SDK and platform build.
         # To solve this, download the full list of tags as a JSON array of objects,
         # whose 'name' field gives the tag. Sort by increasing natural order, and
@@ -38,7 +80,7 @@ def do_latest():
         tag_names = sorted([tag["name"] for tag in tags], key=natural_sort_key)
         assert len(tag_names) > 0, "Empty tags list?"
         print(tag_names[-1])
-    else:
+    elif _BAZEL_VERSION == _BAZEL_VERSION_LATEST_RELEASE:
         # This codes get the latest official release tag directly instead.
         print(
             json.load(
@@ -46,6 +88,10 @@ def do_latest():
                     "https://api.github.com/repos/bazelbuild/bazel/releases/latest"
                 )
             )["tag_name"]
+        )
+    else:
+        assert False, (
+            "Invalid or unrecognized value for _BAZEL_VERSION: " + _BAZEL_VERSION
         )
 
 
@@ -71,14 +117,26 @@ def get_download_url(version, platform):
 
     extension = _EXTENSION[platform.split("-")[0]]
 
-    url = (
-        "https://github.com/bazelbuild/bazel/releases/download/{version}/"
-        "bazel-{version}-{platform}{extension}".format(
-            version=version,
-            platform=_PLATFORMS[platform],
-            extension=extension,
+    if _BAZEL_VERSION == _BAZEL_VERSION_RELEASE_CANDIDATE:
+        version, candidate = get_release_candidate_version(_BAZEL_VERSION)
+        url = (
+            "https://releases.bazel.build/{version}/{candidate}/"
+            "bazel-{version}{candidate}-{platform}{extension}".format(
+                version=version,
+                candidate=candidate,
+                platform=_PLATFORMS[platform],
+                extension=extension,
+            )
         )
-    )
+    else:
+        url = (
+            "https://github.com/bazelbuild/bazel/releases/download/{version}/"
+            "bazel-{version}-{platform}{extension}".format(
+                version=version,
+                platform=_PLATFORMS[platform],
+                extension=extension,
+            )
+        )
 
     manifest = {
         "url": [url],
