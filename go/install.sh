@@ -11,7 +11,7 @@ DEPS="$2"
 export GOROOT_BOOTSTRAP=$DEPS
 export CGO_ENABLED=0
 (cd src && ./make.bash)
-mkdir $PREFIX/{bin,pkg,src,lib}
+mkdir $PREFIX/{bin,pkg,pkg/tool,src,lib}
 SUFFIX=${GOOS}_${GOARCH}
 
 if [ $SUFFIX = "linux_arm64" ]
@@ -21,5 +21,5 @@ else
   cp -a bin/*         $PREFIX/bin/
 fi
 cp -a lib/*           $PREFIX/lib/
-cp -a pkg/$SUFFIX/*   $PREFIX/pkg/
+cp -a pkg/tool/$SUFFIX/*   $PREFIX/pkg/tool/
 cp -a src/*           $PREFIX/src/
