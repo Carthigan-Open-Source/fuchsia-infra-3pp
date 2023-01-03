@@ -9,7 +9,7 @@ create {
     script { name: "fetch.py" }
     unpack_archive: false
     cpe_base_address: "cpe:/a:google:bazel"
-    patch_version: "4"
+    patch_version: "5"
   }
 
   build {}
@@ -29,7 +29,7 @@ create {
     script { name: "fetch.py" }
     unpack_archive: true
     cpe_base_address: "cpe:/a:google:bazel"
-    patch_version: "4"
+    patch_version: "5"
   }
 
   package {

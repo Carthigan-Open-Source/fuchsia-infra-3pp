@@ -33,7 +33,7 @@ _BAZEL_VERSION_LATEST_RELEASE = "latest-release"
 _BAZEL_VERSION_RELEASE_CANDIDATE = "6.0.0/rc4"  # Must be <version>/<candidate>
 
 # Which Bazel binary to download, see notes above.
-_BAZEL_VERSION = _BAZEL_VERSION_RELEASE_CANDIDATE
+_BAZEL_VERSION = _BAZEL_VERSION_LATEST_RELEASE
 
 # Consistency check.
 assert _BAZEL_VERSION in (
