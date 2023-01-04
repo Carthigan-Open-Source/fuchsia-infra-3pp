@@ -14,10 +14,11 @@ import urllib.request
 # Check for new versions at the following URL:
 # https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
 # Change this line when a new version is released.
-_VERSION = '11.2-2022.02'
+_VERSION = '12.2.rel1'
 
 # Often this line needs to be changed with new versions as well.
-_URL = 'https://developer.arm.com/-/media/Files/downloads/gnu/{version}/binrel/gcc-arm-{version}-{platform}-arm-none-eabi{ext}'
+_URL = 'https://developer.arm.com/-/media/Files/downloads/gnu/{version}/binrel/arm-gnu-toolchain-{version}-{platform}-arm-none-eabi{ext}'
+
 
 def do_latest():
     """Retrieve current version.
