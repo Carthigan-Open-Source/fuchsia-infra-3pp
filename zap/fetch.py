@@ -58,7 +58,6 @@ def get_download_url(version, platform):
 
     platform_part = {
         "linux-amd64": "linux",
-        "linux-arm64": "linux",
         "mac-amd64": "mac",
         "windows-amd64": "win",
     }[platform]
