@@ -59,6 +59,8 @@ def get_download_url(version, platform):
     platform_part = {
         "linux-amd64": "linux",
         "mac-amd64": "mac",
+        # Due to Rosetta, the Mac build will work on Mac on Arm as well.
+        "mac-arm64": "mac",
         "windows-amd64": "win",
     }[platform]
 
