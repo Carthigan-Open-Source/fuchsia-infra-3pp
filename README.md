@@ -2,7 +2,7 @@ Fuchsia Infra Third Party Packages (infra/3pp)
 =======================================
 
 This repository is for third party package definitions to assemble and upload
-prebuilts to (CIPD) for consumption in fuchsia.git or for other Fuchsia 
+prebuilts to (CIPD) for consumption in fuchsia.git or for other Fuchsia
 infrastructure services.
 
 
@@ -16,12 +16,12 @@ To request that a source be added to fuchsia.googlesource.com, you should:
 1) [File a ticket with the Open Source Review Board](https://bugs.fuchsia.dev/p/fuchsia/issues/entry?template=Open+Source+Review+Board+) for approval to host the desired source.
 
 2) Once the source has been approved,
-[File a ticket with Foundation Infra](https://bugs.fuchsia.dev/p/fuchsia/issues/entry?template=New+Repository)
+[File a ticket with Foundation Infra](http://go/fuchsia-new-repo-request)
 to add the repository and set up mirroring.
 
 ### Add new package configurations
 
-To dive right into the source to understand how Chrome's 3pp recipe builds 
+To dive right into the source to understand how Chrome's 3pp recipe builds
 packages, follow the links below:
 
 [Documentation outlining how Chrome's 3pp recipe builds packages](https://chromium.googlesource.com/infra/infra/+/HEAD/recipes/recipe_modules/support_3pp/api.py#18)
