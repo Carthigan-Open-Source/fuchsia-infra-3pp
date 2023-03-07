@@ -37,7 +37,6 @@ Upload your change to Gerrit and use the 3pp presubmit builders to test building
 your package. Delete all informational comments prior to submitting your change
 for review.
 
-
 ```
 create {
     # Regular expression for target os+cpu architecture
@@ -101,3 +100,8 @@ upload {
 }
 ```
 
+### Add an OWNERS file for your package
+
+Once your package has been set up, add an OWNERS file containing the intended
+owners and maintainers of your package. Broken packages will have bugs filed
+against the listed users.
