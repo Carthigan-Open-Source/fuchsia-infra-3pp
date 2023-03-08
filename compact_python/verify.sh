@@ -20,3 +20,10 @@ if __name__ == "__main__":
 EOF
 
 "$tempdir"/bin/python3 hello.py
+
+# The include directory is also required by the Fuchsia build ow
+if ! [ -d "$tempdir/include" ]; then
+  echo >&2 "Missing include directory!"
+  exit 1
+fi
+

@@ -6,7 +6,7 @@ create {
       default_version: "2@3.8.10.chromium.26"
       original_download_url: "https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/cpython3/${platform}/+/version:${version}"
     }
-    patch_version: "1"
+    patch_version: "2"
   }
 
   build {}

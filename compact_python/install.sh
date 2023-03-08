@@ -39,6 +39,9 @@ PREFIX="$1"
 ##  Copy the whole bin/ directory to $PREFIX/bin/
 cp -Rpf bin "${PREFIX}/"
 
+## Copy the whole include/ directory as well
+cp -Rpf include "${PREFIX}/"
+
 # Find the real interpreter executable and copy a stripped version to
 # $PREFIX/bin/python<version>-real
 #
