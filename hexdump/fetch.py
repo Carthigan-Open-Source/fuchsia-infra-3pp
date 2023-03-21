@@ -58,18 +58,23 @@ def do_latest():
         if match:
             matches.append(match.group(1))
 
-    maj_min = max(matches, key=_as_version_tuple)
+    # Need to loop over high numbers since the latest folder might only be
+    # release candidates. If so, we need to go to the next folder.
+    versions = sorted(matches, key=_as_version_tuple)
 
-    entries = _parse_index_page(f'{_BASE_URL}/v{maj_min}')
     matches = []
-    for entry in entries:
-        if not entry.startswith('util-linux-'):
-            continue
-        if not entry.endswith('.tar.gz'):
-            continue
-        if '-rc' in entry:
-            continue
-        matches.append(entry[len('util-linux-'):-len('.tar.gz')])
+    for ver in reversed(versions):
+        entries = _parse_index_page(f'{_BASE_URL}/v{ver}')
+        for entry in entries:
+            if not entry.startswith('util-linux-'):
+                continue
+            if not entry.endswith('.tar.gz'):
+                continue
+            if '-rc' in entry:
+                continue
+            matches.append(entry[len('util-linux-'):-len('.tar.gz')])
+        if matches:
+            break
 
     current = max(matches, key=_as_version_tuple)
 
