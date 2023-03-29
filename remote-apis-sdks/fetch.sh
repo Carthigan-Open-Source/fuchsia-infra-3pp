@@ -13,7 +13,7 @@ Usage: $0 [get_url|latest]
 EOF
 }
 
-readonly _REPO="https://github.com/bazelbuild/remote-apis-sdks"
+readonly _REPO="https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/remote-apis-sdks"
 
 # There are no release or tags.
 # Manually bump these as needed:
