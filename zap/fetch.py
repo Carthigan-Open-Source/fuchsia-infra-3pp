@@ -28,10 +28,6 @@ _ZAP_VERSION = ZapVersion.PRERELEASE
 
 def do_latest():
     """Retrieve current version.
-
-    It would be overly complicated to get the latest version, so we just use a
-    fixed version. When a new version is released the line at the top will need
-    to be updated.
     """
     if _ZAP_VERSION == ZapVersion.RELEASE:
         print(
@@ -56,15 +52,15 @@ def do_latest():
 def get_download_url(version, platform):
     """Get URL of the given version and platform."""
 
-    platform_part = {
-        "linux-amd64": "linux",
-        "mac-amd64": "mac",
-        # Due to Rosetta, the Mac build will work on Mac on Arm as well.
-        "mac-arm64": "mac",
-        "windows-amd64": "win",
+    platform_name = {
+        "linux-amd64": "linux-x64",
+        "linux-arm64": "linux-arm64",
+        "mac-amd64": "mac-x64",
+        "mac-arm64": "mac-arm64",
+        "windows-amd64": "win-x64",
     }[platform]
 
-    url = _URL.format(version=version, platform=platform_part)
+    url = _URL.format(version=version, platform=platform_name)
 
     manifest = {"url": [url], "ext": ".zip"}
     print(json.dumps(manifest))
