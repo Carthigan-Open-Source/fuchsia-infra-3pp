@@ -66,27 +66,21 @@ readonly BAZEL_INSTALL_BASE="${BAZEL_INSTALL_DIR}"/install_base
 # Bazel will refuse to run if the timestamps for BAZEL_INSTALL_BASE are
 # not at least 10 years in the future. Our CIPD archive does not preserve
 # input timestamps, even if they were set correctly by install.sh, so
-# check them here, and enfore them if needed.
-
-
+# just reset them directly (this takes < 0.06s on Linux), and trying
+# to do that conditionally leads to incremental build breakages on
+# infra bots (see https://fxbug.dev/129051).
 case $OSTYPE in
   linux*)
     # A future timestamp in a format supported by GNU touch, which does
     # not support the same format as BSD touch.
     FUTURE_TIMESTAMP="2042-07-29 00:00:00"
-    CURRENT_TIMESTAMP="$(date -d @"$(stat -c %Y "${BAZEL_INSTALL_BASE}")" +"%Y-%m-%d %H:%M:%S")"
-    if [[ "${CURRENT_TIMESTAMP}" != "${FUTURE_TIMESTAMP}" ]]; then
-      touch -d "${FUTURE_TIMESTAMP}" $(find "${BAZEL_INSTALL_BASE}")
-    fi
+    touch -d "${FUTURE_TIMESTAMP}" $(find "${BAZEL_INSTALL_BASE}")
     ;;
   darwin*|*bsd)
     # A future timestamp that is supported by MacOS filesystems.
     # See https://apple.fandom.com/wiki/2040_date_limit
     FUTURE_TIMESTAMP=204002050000
-    CURRENT_TIMESTAMP="$(stat -t +%Y%m%d%H%M "${BAZEL_INSTALL_BASE}")"
-    if [[ "${CURRENT_TIMESTAMP}" != "${FUTURE_TIMESTAMP}" ]]; then
-      touch -t "${FUTURE_TIMESTAMP}" $(find "${BAZEL_INSTALL_BASE}")
-    fi
+    touch -t "${FUTURE_TIMESTAMP}" $(find "${BAZEL_INSTALL_BASE}")
     ;;
   *)
     echo >&2 "ERROR: Unsupported system: $OSTYPE"
