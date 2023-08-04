@@ -20,7 +20,7 @@ create {
 }
 
 create {
-    platform_re: "mac-amd64"
+    platform_re: "mac-(amd64|arm64)"
     source {
         git {
             repo: "https://zircon-guest.googlesource.com/third_party/kernel.googlesource.com/pub/scm/utils/dtc/dtc"
