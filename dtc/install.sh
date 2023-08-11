@@ -9,5 +9,5 @@ PREFIX="$1"
 
 PATH="$2/bin/:$PATH"
 NO_PYTHON="1"
-make
+make EXTRA_CFLAGS=" -Wno-error=sign-compare "
 cp dtc $PREFIX
