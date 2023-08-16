@@ -4,10 +4,6 @@ create {
         git {
             repo: "https://zircon-guest.googlesource.com/third_party/kernel.googlesource.com/pub/scm/utils/dtc/dtc"
             tag_pattern: "v%s"
-            version_restriction {
-                op: LE
-                val: "1.6.1"
-            }
         }
     }
     build {

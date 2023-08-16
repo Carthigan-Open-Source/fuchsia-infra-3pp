@@ -8,6 +8,5 @@ set -euxo pipefail
 PREFIX="$1"
 
 PATH="$2/bin/:$PATH"
-NO_PYTHON="1"
-make EXTRA_CFLAGS=" -Wno-error=sign-compare "
+make NO_PYTHON="1" EXTRA_CFLAGS=" -Wno-error=sign-compare "
 cp dtc $PREFIX
