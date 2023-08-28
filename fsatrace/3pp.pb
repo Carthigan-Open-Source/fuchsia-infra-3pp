@@ -3,7 +3,7 @@ create {
     source {
         git {
             repo: "https://fuchsia.googlesource.com/third_party/github.com/jacereda/fsatrace"
-            tag_pattern: "v%s"
+            fixed_commit: "6a8a87afba5551ae1c0258808ccd139f6b270213"
         }
     }
     build {}
