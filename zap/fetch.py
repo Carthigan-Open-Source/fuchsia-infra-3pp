@@ -16,6 +16,10 @@ _URL = (
     "https://github.com/project-chip/zap/releases/download/{version}/zap-{platform}.zip"
 )
 
+_EXCLUDED_TAGS = [
+    "v2023.09.22-nightly",
+    "v2023.09.21-nightly"
+]
 
 class ZapVersion(enum.Enum):
     RELEASE = 1
@@ -43,9 +47,14 @@ def do_latest():
             urllib.request.urlopen("https://api.github.com/repos/project-chip/zap/tags")
         )
         assert len(tags) > 0, "Empty tags list"
+
+        # Filter excluded tags
+        filtered_tags = filter(lambda tag: (tag["name"] not in _EXCLUDED_TAGS), tags)
+
         # Tags look like "v2023.01.17-nightly", so sorting them will produce a
         # chronological ordering.
-        sorted_tag_names = sorted(t["name"] for t in tags)
+        sorted_tag_names = sorted(t["name"] for t in filtered_tags)
+
         print(sorted_tag_names[-1])
 
 
