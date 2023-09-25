@@ -1,10 +1,12 @@
 create {
     platform_re: "(mac|linux)-(amd64|arm64)"
+
     source {
         git {
             repo: "https://fuchsia.googlesource.com/third_party/github.com/google/keep-sorted"
             tag_pattern: "v%s"
         }
+        patch_version: "1"
     }
 
     build {

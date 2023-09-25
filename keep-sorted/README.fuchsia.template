@@ -1,0 +1,8 @@
+Name: keep-sorted
+URL: https://fuchsia.googlesource.com/third_party/github.com/google/keep-sorted
+Version: @VERSION@
+License: Apache 2.0
+License File: LICENSE
+Upstream Git: https://github.com/google/keep-sorted
+Description:
+A formatter to enforce "keep-sorted" directives in source code.
