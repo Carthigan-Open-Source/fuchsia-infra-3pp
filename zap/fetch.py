@@ -16,6 +16,8 @@ _URL = (
     "https://github.com/project-chip/zap/releases/download/{version}/zap-{platform}.zip"
 )
 
+# Occasionally zap will publish a release tag that doesn't include compiled
+# binaries. That breaks this script, so we exempt those tags as a workaround.
 _EXCLUDED_TAGS = [
     "v2023.09.21-nightly",
     "v2023.09.22-nightly",
