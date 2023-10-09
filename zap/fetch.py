@@ -17,8 +17,9 @@ _URL = (
 )
 
 _EXCLUDED_TAGS = [
+    "v2023.09.21-nightly",
     "v2023.09.22-nightly",
-    "v2023.09.21-nightly"
+    "v2023.10.09-nightly"
 ]
 
 class ZapVersion(enum.Enum):
