@@ -20,6 +20,13 @@ if [[ "$(uname -s)" == "Linux" ]]; then
   exit 0
 fi
 
+# mac-arm64 prebuilt binary requires Rosetta to run because it is an x64 binary,
+# but Rosetta is not guaranteed to be available on infra bots.
+if [[ "$(uname -s)" == "Darwin" &&  "$(uname -m)" == "arm64" ]]; then
+  echo "Skipping verification on mac-arm64 due to the dependency on Rosetta"
+  exit 0
+fi
+
 black="$tempdir/black"
 
 unformatted="
