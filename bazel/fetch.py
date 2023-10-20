@@ -32,15 +32,34 @@ _BAZEL_VERSION_LATEST_PRERELEASE = "latest-prerelease"
 _BAZEL_VERSION_LATEST_RELEASE = "latest-release"
 _BAZEL_VERSION_RELEASE_CANDIDATE = "6.0.0/rc4"  # Must be <version>/<candidate>
 
+# This value is used to auto-detect which version to fetch
+# by looking at the name of this script's parent directory. which
+# can be either "bazel" or "bazel-prerelease". This allows generating
+# CIPD packages for both versions using a simple directory symlink.
+_BAZEL_VERSION_AUTO_DETECT = "auto-detect"
+
 # Which Bazel binary to download, see notes above.
-_BAZEL_VERSION = _BAZEL_VERSION_LATEST_RELEASE
+_BAZEL_VERSION = _BAZEL_VERSION_AUTO_DETECT
 
 # Consistency check.
 assert _BAZEL_VERSION in (
+    _BAZEL_VERSION_AUTO_DETECT,
     _BAZEL_VERSION_LATEST_PRERELEASE,
     _BAZEL_VERSION_LATEST_RELEASE,
     _BAZEL_VERSION_RELEASE_CANDIDATE,
 )
+
+
+def auto_detect_bazel_version():
+    script_dir_name = os.path.basename(os.path.dirname(__file__))
+    version = {
+        "bazel": _BAZEL_VERSION_LATEST_RELEASE,
+        "bazel-prerelease": _BAZEL_VERSION_LATEST_PRERELEASE,
+    }.get(script_dir_name)
+    assert (
+        version is not None
+    ), f"Unknown name of parent directory {script_dir_name}, cannot auto-detect Bazel version!"
+    return version
 
 
 def natural_sort_key(item):
@@ -63,13 +82,17 @@ def get_release_candidate_version(bazel_version):
 
 def do_latest():
     """Retrieve tag of the latest pre-release to fetch."""
-    if _BAZEL_VERSION == _BAZEL_VERSION_RELEASE_CANDIDATE:
+    version = _BAZEL_VERSION
+    if version == _BAZEL_VERSION_AUTO_DETECT:
+        version = auto_detect_bazel_version()
+
+    if version == _BAZEL_VERSION_RELEASE_CANDIDATE:
         # A release candidate is only available from releases.bazel.build
         # and there is no API file provided to list them, which forces the use
         # of hard-coded version + candidate
         version, candidate = get_release_candidate_version(_BAZEL_VERSION)
         print(f"{version}{candidate}")
-    elif _BAZEL_VERSION == _BAZEL_VERSION_LATEST_PRERELEASE:
+    elif version == _BAZEL_VERSION_LATEST_PRERELEASE:
         # Pre-release versions are needed for the Fuchsia SDK and platform build.
         # To solve this, download the full list of tags as a JSON array of objects,
         # whose 'name' field gives the tag. Sort by increasing natural order, and
@@ -80,7 +103,7 @@ def do_latest():
         tag_names = sorted([tag["name"] for tag in tags], key=natural_sort_key)
         assert len(tag_names) > 0, "Empty tags list?"
         print(tag_names[-1])
-    elif _BAZEL_VERSION == _BAZEL_VERSION_LATEST_RELEASE:
+    elif version == _BAZEL_VERSION_LATEST_RELEASE:
         # This codes get the latest official release tag directly instead.
         print(
             json.load(
