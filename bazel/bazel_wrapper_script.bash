@@ -87,7 +87,7 @@ case $OSTYPE in
     ;;
 esac
 
-"${BAZEL_INSTALL_DIR}/bazel-real" \
+exec "${BAZEL_INSTALL_DIR}/bazel-real" \
   --install_base="${BAZEL_INSTALL_DIR}/install_base" \
   --server_javabase="${BAZEL_INSTALL_DIR}/install_base/embedded_tools/jdk" \
   "$@"
