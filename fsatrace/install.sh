@@ -11,3 +11,4 @@ make
 
 cp fsatrace "$PREFIX"
 cp fsatrace.so "$PREFIX"
+cp LICENSE "$PREFIX"
