@@ -38,6 +38,7 @@ def get_download_url(version, platform):
         'linux-amd64': 'x86_64',
         'linux-arm64': 'aarch64',
         'mac-amd64': 'darwin-x86_64',
+        'mac-arm64': 'darwin-arm64',
         'windows-amd64': 'mingw-w64-i686',
     }[platform]
 
