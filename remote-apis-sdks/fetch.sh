@@ -17,7 +17,7 @@ readonly _REPO="https://fuchsia.googlesource.com/third_party/github.com/bazelbui
 
 # There are no release or tags.
 # Manually bump these as needed:
-readonly _COMMIT_ID="a15001f75e6ad524a427f89d28a6bc77968d1f3b"
+readonly _COMMIT_ID="6f33c7354be3cdbae93e7fbfbcc5bd67f5f6bc53"
 readonly _REV=0
 
 function get_url() {
