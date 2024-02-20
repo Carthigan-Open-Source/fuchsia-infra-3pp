@@ -4,12 +4,12 @@
 # different configs for the different platforms.
 
 create {
-  platform_re: "linux-amd64|mac-(amd64|arm64)"
+  platform_re: "linux-(amd64|arm64)|mac-(amd64|arm64)"
   source {
     script { name: "fetch.py" }
     unpack_archive: false
     cpe_base_address: "cpe:/a:google:bazel"
-    patch_version: "6"
+    patch_version: "7"
   }
 
   build {}
@@ -29,7 +29,7 @@ create {
     script { name: "fetch.py" }
     unpack_archive: true
     cpe_base_address: "cpe:/a:google:bazel"
-    patch_version: "6"
+    patch_version: "7"
   }
 
   package {

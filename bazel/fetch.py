@@ -4,6 +4,7 @@
 # found in the LICENSE file.
 
 import argparse
+import html.parser
 import json
 import os
 import re
@@ -16,11 +17,11 @@ import urllib.request
 #
 #     https://api.github.com/repos/bazelbuild/bazel/releases/latest
 #
-# - The latest pre-release binary, which is also available from GitHub, and
-#   whose version is obtained by scanning the content of the following API file,
-#   then sorting the entries in "natural order":
+# - The latest pre-release binary, which are no longer available from GitHub.
+#   Since there is no API to get it, the latest version and corresponding
+#   download link can be extracted by parsing the HTML content of:
 #
-#     https://api.github.com/repos/bazelbuild/bazel/tags
+#     https://releases.bazel.build/rolling.html
 #
 # - The release candidates, which are _not_ available from GitHub, but from
 #   releases.bazel.build instead, and which do not have an API file, and
@@ -50,7 +51,63 @@ assert _BAZEL_VERSION in (
 )
 
 
+class BazelPreReleaseHtmlParser(html.parser.HTMLParser):
+    """Parser used to extract the latest Bazel pre-release version from ROLLING_URL
+
+    Usage is:
+      1) Create instance, e.g. parser = BazelPreReleaseHtmlParser()
+      2) Load input HTML from parser.INPUT_URL
+      3) Call parser.feed(input_data)
+      4) Read parser.version value to retrieve latest pre-release version as a string.
+    """
+
+    # Where to find the input data.
+    INPUT_URL = "https://releases.bazel.build/rolling.html"
+
+    def __init__(self):
+        super().__init__()
+        self._version = None
+
+    def handle_starttag(self, tag, attrs):
+        """ "Parse input tags to extract the first prelease version.
+
+        Expected format of input is:
+
+        <h1>8.0.0</h1>
+        <ul>
+        <li><a href="https://releases.bazel.build/8.0.0/rolling/8.0.0-pre.20240128.3/index.html">8.0.0-pre.20240128.3</a> (2024-02-12)</li>
+        <li><a href="https://releases.bazel.build/8.0.0/rolling/8.0.0-pre.20240108.7/index.html">8.0.0-pre.20240108.7</a> (2024-02-05)</li>
+        ...
+        </ul>
+        <h1>7.0.0</h1>
+        <ul>
+        <li><a href="https://releases.bazel.build/7.0.0/rolling/7.0.0-pre.20231018.3/index.html">7.0.0-pre.20231018.3</a> (2023-11-07)</li>
+        <li><a href="https://releases.bazel.build/7.0.0/rolling/7.0.0-pre.20231011.2/index.html">7.0.0-pre.20231011.2</a> (2023-10-23)</li>
+        <li><a href="https://releases.bazel.build/7.0.0/rolling/7.0.0-pre.20230926.1/index.html">7.0.0-pre.20230926.1</a> (2023-10-06)</li>
+        ...
+        </ul>
+        ...
+        """
+        if (
+            self._version is None
+            and tag == "a"
+            and len(attrs) == 1
+            and attrs[0][0] == "href"
+        ):
+            href = attrs[0][1]
+            components = href.split("/")
+            assert (
+                len(components) > 3 and components[-1] == "index.html"
+            ), f"Unexpected item in {self.INPUT_URL}: tag={tag} attrs={attrs}"
+            self._version = components[-2]
+
+    @property
+    def version(self):
+        return self._version
+
+
 def auto_detect_bazel_version():
+    """Auto-detect correct _BAZEL_VERSION value base on current script directory name."""
     script_dir_name = os.path.basename(os.path.dirname(__file__))
     version = {
         "bazel": _BAZEL_VERSION_LATEST_RELEASE,
@@ -60,6 +117,14 @@ def auto_detect_bazel_version():
         version is not None
     ), f"Unknown name of parent directory {script_dir_name}, cannot auto-detect Bazel version!"
     return version
+
+
+def get_bazel_version():
+    """Return _BAZEL_VERSION after optional auto-detection."""
+    bazel_version = _BAZEL_VERSION
+    if bazel_version == _BAZEL_VERSION_AUTO_DETECT:
+        bazel_version = auto_detect_bazel_version()
+    return bazel_version
 
 
 def natural_sort_key(item):
@@ -82,28 +147,22 @@ def get_release_candidate_version(bazel_version):
 
 def do_latest():
     """Retrieve tag of the latest pre-release to fetch."""
-    version = _BAZEL_VERSION
-    if version == _BAZEL_VERSION_AUTO_DETECT:
-        version = auto_detect_bazel_version()
+    bazel_version = get_bazel_version()
 
-    if version == _BAZEL_VERSION_RELEASE_CANDIDATE:
+    if bazel_version == _BAZEL_VERSION_RELEASE_CANDIDATE:
         # A release candidate is only available from releases.bazel.build
         # and there is no API file provided to list them, which forces the use
         # of hard-coded version + candidate
         version, candidate = get_release_candidate_version(_BAZEL_VERSION)
         print(f"{version}{candidate}")
-    elif version == _BAZEL_VERSION_LATEST_PRERELEASE:
-        # Pre-release versions are needed for the Fuchsia SDK and platform build.
-        # To solve this, download the full list of tags as a JSON array of objects,
-        # whose 'name' field gives the tag. Sort by increasing natural order, and
-        # keep the last one.
-        tags = json.load(
-            urllib.request.urlopen("https://api.github.com/repos/bazelbuild/bazel/tags")
-        )
-        tag_names = sorted([tag["name"] for tag in tags], key=natural_sort_key)
-        assert len(tag_names) > 0, "Empty tags list?"
-        print(tag_names[-1])
-    elif version == _BAZEL_VERSION_LATEST_RELEASE:
+    elif bazel_version == _BAZEL_VERSION_LATEST_PRERELEASE:
+        # Prebuilt pre-release binaries are not longer available from GitHub.
+        # Extract the latest prerelease version from rolling HTML page.
+        prerelease_parser = BazelPreReleaseHtmlParser()
+        with urllib.request.urlopen(prerelease_parser.INPUT_URL) as input:
+            prerelease_parser.feed(input.read().decode("utf-8"))
+        print(prerelease_parser.version)
+    elif bazel_version == _BAZEL_VERSION_LATEST_RELEASE:
         # This codes get the latest official release tag directly instead.
         print(
             json.load(
@@ -113,9 +172,9 @@ def do_latest():
             )["tag_name"]
         )
     else:
-        assert False, (
-            "Invalid or unrecognized value for _BAZEL_VERSION: " + _BAZEL_VERSION
-        )
+        assert (
+            False
+        ), f"Invalid or unrecognized value for _BAZEL_VERSION: {bazel_version}"
 
 
 _PLATFORMS = {
@@ -140,13 +199,31 @@ def get_download_url(version, platform):
 
     extension = _EXTENSION[platform.split("-")[0]]
 
-    if _BAZEL_VERSION == _BAZEL_VERSION_RELEASE_CANDIDATE:
+    bazel_version = _BAZEL_VERSION
+    if bazel_version == _BAZEL_VERSION_AUTO_DETECT:
+        bazel_version = auto_detect_bazel_version()
+
+    if bazel_version == _BAZEL_VERSION_RELEASE_CANDIDATE:
         version, candidate = get_release_candidate_version(_BAZEL_VERSION)
         url = (
             "https://releases.bazel.build/{version}/{candidate}/"
             "bazel-{version}{candidate}-{platform}{extension}".format(
                 version=version,
                 candidate=candidate,
+                platform=_PLATFORMS[platform],
+                extension=extension,
+            )
+        )
+    elif bazel_version == _BAZEL_VERSION_LATEST_PRERELEASE:
+        # Example for version == "8.0.0-pre.20240128.3" and platform == "linux-amd64"
+        # https://releases.bazel.build/8.0.0/rolling/8.0.0-pre.20240128.3/bazel-8.0.0-pre.20240128.3-linux-x86_64
+        pos = version.find("-pre")
+        assert pos > 0, f"Unexpected pre-release version: {version}"
+        url = (
+            "https://releases.bazel.build/{major_version}/rolling/{version}/"
+            "bazel-{version}-{platform}{extension}".format(
+                major_version=version[:pos],
+                version=version,
                 platform=_PLATFORMS[platform],
                 extension=extension,
             )

@@ -12,10 +12,16 @@ unzip -q "$1"
 # Dump current directory content for debugging
 ls -l .
 
+if [[ "$_3PP_PLATFORM" != "$_3PP_TOOL_PLATFORM" ]]; then
+  echo "Cannot run tests on cross-compiled binary"
+  exit 0
+fi
+
 # Run the 'bazel version' command into a new empty output_user_root.
 # Note that `bash -x` is used to print the script's internal commands
-# for debugging.
-"${SHELL}" -x ./bazel --output_user_root=output_user_root version \
+# for debugging. And /bin/bash is called directly because ${SHELL}
+# can point to /bin/sh.
+"${BASH}" -x ./bazel --output_user_root=output_user_root version \
         2>&1 | tee stdout.txt
 
 # Verify that the version contains a `Build label' value that matches
@@ -28,7 +34,7 @@ if [[ -z "${BUILD_LABEL}" ]]; then
   exit 1
 fi
 # Check that _3PP_VERSION starts with BUILD_LABEL.
-if [[ "${_3PP_VERSION#${BUILD_LABEL}}" == "${_3PP_VERSION}" ]]; then
+if [[ "${_3PP_VERSION#"${BUILD_LABEL}"}" == "${_3PP_VERSION}" ]]; then
   echo >&2 "Invalid Bazel build label (${BUILD_LABEL}), does not match ${_3PP_VERSION}"
   exit 1
 fi
