@@ -14,4 +14,20 @@ create {
   }
 }
 
+create {
+  platform_re: "windows-amd64"
+  source {
+    script { name: "fetch.py" }
+    unpack_archive: false
+  }
+
+  build {
+    install: "install_win.sh"
+  }
+
+  package {
+    version_file: ".versions/bazelisk.version"
+  }
+}
+
 upload {}
