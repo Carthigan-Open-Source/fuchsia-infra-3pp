@@ -66,7 +66,7 @@ class ZapVersion(enum.Enum):
 
 
 # Which zap version to consider "latest".
-_ZAP_VERSION = ZapVersion.FORCED
+_ZAP_VERSION = ZapVersion.PRERELEASE
 
 
 def do_latest():
