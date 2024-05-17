@@ -4,11 +4,9 @@
 # found in the LICENSE file.
 
 import argparse
-import dataclasses
 import enum
 import json
 import os
-import re
 import sys
 import urllib.request
 
@@ -19,46 +17,59 @@ _URL = (
 # Occasionally zap will publish a release tag that doesn't include compiled
 # binaries. That breaks this script, so we exempt those tags as a workaround.
 _EXCLUDED_TAGS = [
-    "v2023.09.21-nightly",
-    "v2023.09.22-nightly",
-    "v2023.10.09-nightly"
+    "v2023.09.21-nightly",  #
+    "v2023.09.22-nightly",  #
+    "v2023.10.09-nightly",
 ]
 
+
 class ZapVersion(enum.Enum):
-    RELEASE = 1
-    PRERELEASE = 2
+    RELEASE = enum.auto()
+    PRERELEASE = enum.auto()
+    FORCED = enum.auto()
 
-
-# Which zap version to consider "latest".
-_ZAP_VERSION = ZapVersion.PRERELEASE
-
-
-def do_latest():
-    """Retrieve current version.
-    """
-    if _ZAP_VERSION == ZapVersion.RELEASE:
-        print(
-            json.load(
+    @property
+    def version_string(self):
+        if self == ZapVersion.FORCED:
+            # THis can be modified over time if we ever want to force a specific version
+            # to be fetched (and then also modify _ZAP_VERSION below)
+            return "v2024.03.14-nightly"
+        elif self == ZapVersion.RELEASE:
+            return json.load(
                 urllib.request.urlopen(
                     "https://api.github.com/repos/project-chip/zap/releases/latest"
                 )
             )["tag_name"]
-        )
-        return
-    if _ZAP_VERSION == ZapVersion.PRERELEASE:
-        tags = json.load(
-            urllib.request.urlopen("https://api.github.com/repos/project-chip/zap/tags")
-        )
-        assert len(tags) > 0, "Empty tags list"
+            return
+        elif self == ZapVersion.PRERELEASE:
+            tags = json.load(
+                urllib.request.urlopen(
+                    "https://api.github.com/repos/project-chip/zap/tags"
+                )
+            )
+            assert len(tags) > 0, "Empty tags list"
 
-        # Filter excluded tags
-        filtered_tags = filter(lambda tag: (tag["name"] not in _EXCLUDED_TAGS), tags)
+            # Filter excluded tags
+            filtered_tags = filter(
+                lambda tag: (tag["name"] not in _EXCLUDED_TAGS), tags
+            )
 
-        # Tags look like "v2023.01.17-nightly", so sorting them will produce a
-        # chronological ordering.
-        sorted_tag_names = sorted(t["name"] for t in filtered_tags)
+            # Tags look like "v2023.01.17-nightly", so sorting them will produce a
+            # chronological ordering.
+            sorted_tag_names = sorted(t["name"] for t in filtered_tags)
 
-        print(sorted_tag_names[-1])
+            return sorted_tag_names[-1]
+        else:
+            raise ValueError("Unknown zap version")
+
+
+# Which zap version to consider "latest".
+_ZAP_VERSION = ZapVersion.FORCED
+
+
+def do_latest():
+    """Retrieve current version."""
+    print(_ZAP_VERSION.version_string)
 
 
 def get_download_url(version, platform):
