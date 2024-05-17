@@ -16,11 +16,13 @@ _URL = (
 
 # Occasionally zap will publish a release tag that doesn't include compiled
 # binaries. That breaks this script, so we exempt those tags as a workaround.
+# fmt: off
 _EXCLUDED_TAGS = [
-    "v2023.09.21-nightly",  #
-    "v2023.09.22-nightly",  #
+    "v2023.09.21-nightly",
+    "v2023.09.22-nightly",
     "v2023.10.09-nightly",
 ]
+# fmt: on
 
 
 class ZapVersion(enum.Enum):
@@ -31,7 +33,7 @@ class ZapVersion(enum.Enum):
     @property
     def version_string(self):
         if self == ZapVersion.FORCED:
-            # THis can be modified over time if we ever want to force a specific version
+            # This can be modified over time if we ever want to force a specific version
             # to be fetched (and then also modify _ZAP_VERSION below)
             return "v2024.03.14-nightly"
         elif self == ZapVersion.RELEASE:
