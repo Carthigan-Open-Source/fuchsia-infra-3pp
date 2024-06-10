@@ -35,7 +35,7 @@ class ZapVersion(enum.Enum):
         if self == ZapVersion.FORCED:
             # This can be modified over time if we ever want to force a specific version
             # to be fetched (and then also modify _ZAP_VERSION below)
-            return "v2024.03.14-nightly"
+            return "v2024.04.15-nightly"
         elif self == ZapVersion.RELEASE:
             return json.load(
                 urllib.request.urlopen(
@@ -66,7 +66,7 @@ class ZapVersion(enum.Enum):
 
 
 # Which zap version to consider "latest".
-_ZAP_VERSION = ZapVersion.PRERELEASE
+_ZAP_VERSION = ZapVersion.FORCED
 
 
 def do_latest():
