@@ -3,6 +3,7 @@ create {
   source {
     script { name: "fetch.py" }
     unpack_archive: false
+    patch_version: "1"
   }
 
   build {
@@ -19,6 +20,7 @@ create {
   source {
     script { name: "fetch.py" }
     unpack_archive: false
+    patch_version: "1"
   }
 
   build {

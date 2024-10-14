@@ -9,3 +9,6 @@ PREFIX="$1"
 
 cp raw_source_0 "${PREFIX}/bazel"
 chmod a+x "${PREFIX}/bazel"
+
+cp raw_source_0 "${PREFIX}/bazelisk"
+chmod a+x "${PREFIX}/bazelisk"
