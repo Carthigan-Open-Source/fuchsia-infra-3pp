@@ -6,6 +6,6 @@ create {
         unpack_archive: true
     }
     build{
-      tool: "bazel@2@5.3.2.2"
+      external_tool: "fuchsia/third_party/bazel/${platform}@2@5.3.2.2"
     }
 }
