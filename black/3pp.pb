@@ -1,5 +1,6 @@
 create {
-    platform_re: "linux-amd64|mac-(amd64|arm64)"
+    platform_re: "TODO: b/394571429 - Re-enable"
+    # platform_re: "linux-amd64|mac-(amd64|arm64)"
     source {
         script {
             name: "fetch.py"

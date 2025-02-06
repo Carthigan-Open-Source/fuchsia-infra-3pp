@@ -1,5 +1,6 @@
 create {
-    platform_re: "linux-(amd64|arm64)"
+    platform_re: "TODO: b/394571808 - Re-enable on Linux"
+    # platform_re: "linux-(amd64|arm64)"
     source {
         git {
             repo: "https://zircon-guest.googlesource.com/third_party/kernel.googlesource.com/pub/scm/utils/dtc/dtc"
@@ -16,7 +17,8 @@ create {
 }
 
 create {
-    platform_re: "mac-(amd64|arm64)"
+    platform_re: "TODO: b/394571808 - Re-enable on Macs"
+    # platform_re: "mac-(amd64|arm64)"
     source {
         git {
             repo: "https://zircon-guest.googlesource.com/third_party/kernel.googlesource.com/pub/scm/utils/dtc/dtc"
