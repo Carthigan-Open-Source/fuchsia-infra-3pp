@@ -7,7 +7,7 @@ set -euxo pipefail
 
 PREFIX="$1"
 
-make
+make fsatrace.so fsatrace
 
 cp fsatrace "$PREFIX"
 cp fsatrace.so "$PREFIX"
