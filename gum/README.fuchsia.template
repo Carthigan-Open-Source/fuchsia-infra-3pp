@@ -1,0 +1,8 @@
+Name: gum
+URL: https://fuchsia.googlesource.com/third_party/github.com/charmbracelet/gum
+Version: @VERSION@
+License: MIT
+License File: LICENSE
+Upstream Git: https://github.com/charmbracelet/gum
+Description:
+A tool that can be incorporated into shell scripts for added functionality.
