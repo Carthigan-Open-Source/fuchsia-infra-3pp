@@ -77,20 +77,20 @@ esac
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 WORKDIR="$( python3 -c "import os,sys; print(os.path.realpath(sys.argv[1]))" "${WORKDIR:-$SCRIPT_DIR/../.3pp_wd}" )"
 
-LOGIN_EMAIL=$(luci-auth info | awk '/Logged in/{gsub("\.$", "", $4); print $4}')
-CIPD_EMAIL=$(sed 's/@/_at_/' <<<"$LOGIN_EMAIL")
+LOGIN_EMAIL=$(luci-auth info | awk '/Logged in/{gsub("\\.$", "", $4); print $4}')
+CIPD_EMAIL=${LOGIN_EMAIL//@/_at_}
 RECIPES_SCRIPT="$SCRIPT_DIR/../chrome-infra-recipes/recipes"
 
 # Ensure up-to-date recipe ref
 if ! [ -d "$SCRIPT_DIR/../chrome-infra-recipes/" ]; then
   mkdir ../chrome-infra-recipes
-  cd $SCRIPT_DIR
+  cd "$SCRIPT_DIR"
 fi
 cd ../chrome-infra-recipes
 
-echo "infra/recipe_bundles/chromium.googlesource.com/infra/infra git_revision:3f3aff209a576eddcb5fb77517056b5fdcc82bfa" > cipd.yaml
+echo "infra/recipe_bundles/chromium.googlesource.com/infra/infra git_revision:d79ac68b59395588c2d4d145a61dd3c0d1b9615f" > cipd.yaml
 cipd ensure -ensure-file cipd.yaml -root ./
-cd $SCRIPT_DIR
+cd "$SCRIPT_DIR"
 
 
 # scan for platforms
@@ -111,19 +111,19 @@ for arg in "$@"; do
 done
 
 if [[ $OSTYPE = darwin* && ( $TARG_OS == '' || $TARG_OS == mac ) ]]; then
-  echo 'On OS X we need a fresh sudo token to run `xcode-select` as part of SDK setup.'
+  echo "On OS X we need a fresh sudo token to run 'xcode-select' as part of SDK setup."
   sudo -v
 fi
 
-echo Using \$WORKDIR: $WORKDIR
-echo Using upload prefix: experimental/$CIPD_EMAIL
+echo "Using \$WORKDIR: $WORKDIR"
+echo "Using upload prefix: experimental/$CIPD_EMAIL"
 
-rm -rf $WORKDIR/3pp
+rm -rf "$WORKDIR"/3pp
 
 set -x
-RECIPES_USE_PY3=true $RECIPES_SCRIPT run --workdir $WORKDIR \
+RECIPES_USE_PY3=true "$RECIPES_SCRIPT" run --workdir "$WORKDIR" \
   3pp \
   'package_locations=[{"repo": "file://'"$SCRIPT_DIR"'", "ref": "HEAD"}]' \
-  '$recipe_engine/runtime={"is_experimental": true}' \
-  package_prefix=$CIPD_EMAIL \
+  "\$recipe_engine/runtime={\"is_experimental\": true}" \
+  package_prefix="$CIPD_EMAIL" \
   "$@"
