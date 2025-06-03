@@ -52,7 +52,7 @@ fi
 # This would happen if the --output_user_root option was ignored, and the
 # install_base was not used.
 if grep -F "Extracting" stdout.txt; then
-    echo "Unexpected extration of install_base:"
+    echo "Unexpected extraction of install_base:"
     cat stdout.txt
     exit 1
 fi

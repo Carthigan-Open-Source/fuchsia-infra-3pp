@@ -17,6 +17,13 @@ if [[ "$_3PP_PLATFORM" != "$_3PP_TOOL_PLATFORM" ]]; then
   exit 0
 fi
 
+# Trying to run the bazel-real executable fails on infra due to
+# mismatched GLibc version on infra bots, see https://422075922
+if [[ "$(uname -s)" == "Linux" ]]; then
+  echo "Skipping verification on Linux due to potential glibc incompatibility"
+  exit 0
+fi
+
 # Run the 'bazel version' command into a new empty output_user_root.
 # Note that `bash -x` is used to print the script's internal commands
 # for debugging. And /bin/bash is called directly because ${SHELL}
@@ -52,7 +59,7 @@ fi
 # This would happen if the --output_user_root option was ignored, and the
 # install_base was not used.
 if grep -F "Extracting" stdout.txt; then
-    echo "Unexpected extration of install_base:"
+    echo "Unexpected extraction of install_base:"
     cat stdout.txt
     exit 1
 fi

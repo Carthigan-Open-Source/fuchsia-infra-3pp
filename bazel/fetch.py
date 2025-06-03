@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Copyright 2022 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -131,7 +131,7 @@ def natural_sort_key(item):
     """Convert a version number to a sorting key for natural ordering."""
     # Split the input item into a list of words and numbers (ignore everything else).
     # E.g. "6.0-pre2022:1" -> ("6", "0", "pre", "2022", "1")
-    tups = re.findall("[^\W\d_]|\d+", item)
+    tups = re.findall(r"[^\W\d_]|\d+", item)
     # Convert all numbers to their integer representation in the output list, but
     # keep words as is. For example (6, 0, "pre", 2022, 1)
     # Python will naturally sort tuple items in ascending order.
@@ -261,8 +261,11 @@ def main():
     )
 
     opts = ap.parse_args()
-    opts.func(opts)
-
+    try:
+        opts.func(opts)
+    except AttributeError:
+        # See https://bugs.python.org/issue16308
+        ap.error("Too few arguments.")
 
 if __name__ == "__main__":
     main()
