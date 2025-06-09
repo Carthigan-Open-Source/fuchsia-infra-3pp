@@ -1,5 +1,5 @@
 Name: Remote API SDKs
-URL: https://github.com/bazelbuild/remote-apis-sdks
+URL: https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/remote-apis-sdks
 Version: @VERSION@
 License: Apache 2.0
 License File: LICENSE
