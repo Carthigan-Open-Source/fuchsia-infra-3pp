@@ -1,12 +1,14 @@
 create {
   platform_re: "(linux|mac)-(amd64|arm64)"
   source {
-    script { name: "fetch.py" }
-    unpack_archive: false
+    git {
+      repo: "https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/bazelisk"
+      tag_pattern: "v%s"
+    }
   }
 
   build {
-    install: "install.sh"
+    external_dep: "infra/3pp/tools/go/${platform}@2@1.21.1"
   }
 
   package {
@@ -17,12 +19,14 @@ create {
 create {
   platform_re: "windows-amd64"
   source {
-    script { name: "fetch.py" }
-    unpack_archive: false
+    git {
+      repo: "https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/bazelisk"
+      tag_pattern: "v%s"
+    }
   }
 
   build {
-    install: "install_win.sh"
+    external_dep: "infra/3pp/tools/go/${platform}@2@1.21.1"
   }
 
   package {
