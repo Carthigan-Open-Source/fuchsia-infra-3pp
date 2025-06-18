@@ -24,25 +24,20 @@ _DEFAULT_TOOL_NAME="$(basename "${SCRIPT_DIR}")"
 #    _3PP_VERSION=5.2.0 _BINARY=/path/to/<binary> ./install.sh /tmp/install
 
 PREFIX="$1"
-
-# Path to the source binary.
-# This is normally 'raw_source_0' when the script is invoked
-# from the 3pp recipe, but allow overriding it with _BAZEL_BIN
-# for testing this script locally.
-_BINARY="${_BINARY:-raw_source_0}"
+DEPS="$2"
 
 # Set _3PP_VERSION to "unknown" for local testing. This will always be set
 # from the LUCI recipe, and might include a CIPD patch level prefix,
 # e.g. '5.2.0-fuchsia0' which would be incremented when this
 # file is updated, but not the actual Bazel binaries themselves.
-_3PP_VERSION="${_3PP_VERSION:-unknown}"
+#_3PP_VERSION="${_3PP_VERSION:-unknown}"
 
-# The final tool name can be overriden for debugging this script.
-_TOOL_NAME="${_TOOL_NAME:-"${_DEFAULT_TOOL_NAME}"}"
+VERSION_FLAG="-X main.buildVersion=${_3PP_VERSION}"
 
-# Copy binary to the PREFIX directory with its final name.
-cp "${_BINARY}" "${PREFIX}/${_TOOL_NAME}"
-chmod 0750 "${PREFIX}/${_TOOL_NAME}"
+"$DEPS/bin/go" build \
+    -ldflags "${VERSION_FLAG}" \
+    -o "${PREFIX}/buildozer" \
+    ./buildozer
 
 cp "${SCRIPT_DIR}"/LICENSE "${PREFIX}"/LICENSE
 

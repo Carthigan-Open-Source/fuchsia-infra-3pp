@@ -1,5 +1,5 @@
 Name: Buildozer
-URL: https://github.com/bazelbuild/buildtools/buildozer
+URL: https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/buildtools
 Version: @VERSION@
 License: Apache 2.0
 License File: LICENSE
