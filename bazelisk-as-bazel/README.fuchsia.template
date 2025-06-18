@@ -1,0 +1,8 @@
+Name: Bazelisk
+URL: https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/bazelisk
+Version: @VERSION@
+License: Apache 2.0
+License File: LICENSE
+Upstream Git: https://github.com/bazelbuild/bazelisk
+Description:
+A user-friendly launcher for Bazel.

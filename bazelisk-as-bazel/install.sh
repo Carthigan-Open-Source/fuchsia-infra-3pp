@@ -3,12 +3,20 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-set -eu -o pipefail
+set -eux -o pipefail
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 
 PREFIX="$1"
+DEPS="$2"
 
-cp raw_source_0 "${PREFIX}/bazel"
-chmod a+x "${PREFIX}/bazel"
+"$DEPS/bin/go" mod tidy
+"$DEPS/bin/go" build -o "${PREFIX}/bazelisk" .
 
-cp raw_source_0 "${PREFIX}/bazelisk"
-chmod a+x "${PREFIX}/bazelisk"
+mkdir -p "${PREFIX}/bazel"
+cp "${PREFIX}/bazelisk" "${PREFIX}/bazel"
+cp LICENSE "${PREFIX}"/bazel/LICENSE
+
+# Generate README.fuchsia while injecting the right version.
+sed -e 's|@VERSION@|'"${_3PP_VERSION}"'|g' \
+    "${SCRIPT_DIR}"/README.fuchsia.template > "${PREFIX}/README.fuchsia"
