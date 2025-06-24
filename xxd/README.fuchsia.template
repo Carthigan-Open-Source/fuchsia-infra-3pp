@@ -1,0 +1,8 @@
+Name: vim
+URL: https://fuchsia.googlesource.com/third_party/github.com/vim/vim
+Version: @VERSION@
+License: Vim License
+License File: LICENSE
+Upstream Git: https://github.com/vim/vim
+Description:
+UNIX editor

@@ -10,8 +10,17 @@ set -o pipefail
 PREFIX="$1"
 DEPS_PREFIX="$2"
 
-mkdir build
-./configure --prefix=`pwd`/build
-make -j $(nproc) install
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 
-cp build/bin/xxd $PREFIX
+./configure --prefix="$(pwd)/build"
+make -j "$(nproc)"
+make install
+
+mkdir -p "$PREFIX/bin"
+cp "build/bin/xxd" "$PREFIX/bin/"
+
+cp "LICENSE" "${PREFIX}/LICENSE"
+
+# Generate README.fuchsia while injecting the right version.
+sed -e 's|@VERSION@|'"${_3PP_VERSION}"'|g' \
+    "${SCRIPT_DIR}"/README.fuchsia.template > "${PREFIX}/README.fuchsia"
