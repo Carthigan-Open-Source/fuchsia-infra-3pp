@@ -1,0 +1,8 @@
+Name: grpc-java
+URL: https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java
+Version: @VERSION@
+License: Apache 2.0
+License File: LICENSE
+Upstream Git: https://github.com/grpc/grpc-java
+Description:
+Java implementation of gRPC, a high performance, open source, universal RPC framework.
