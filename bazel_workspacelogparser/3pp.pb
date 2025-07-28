@@ -2,7 +2,7 @@
 # on any system.
 
 create {
-  platform_re: "linux-amd64"
+  platform_re: "TODO: b/434626239 - renable"
   source {
     script { name: "fetch.py" }
     unpack_archive: true
