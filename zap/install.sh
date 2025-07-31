@@ -15,7 +15,8 @@ node -e '
 const fs = require("fs");
 const pkgJsonPath = "package.json";
 const pkg = JSON.parse(fs.readFileSync(pkgJsonPath, "utf-8"));
-pkg.scripts["3pp-build"] = "electron-builder --dir";
+pkg.scripts["dist"] = "electron-builder --dir";
+pkg.scripts["postinstall"] = "electron-builder install-app-deps";
 fs.writeFileSync(pkgJsonPath, JSON.stringify(pkg, null, 2) + "\n");
 '
 
@@ -24,7 +25,7 @@ npm --version
 
 npm install
 npm run build
-npm run 3pp-build
+npm run dist
 
 # Find the output directory. It's named differently on different platforms.
 OUTPUT_DIR=$(find dist -maxdepth 2 -type d \( -name "mac" -o -name "mac-arm64" -o -name "linux-unpacked" -o -name "win-unpacked" \))
