@@ -1,0 +1,7 @@
+Name: mcp-language-server
+URL: https://fuchsia.googlesource.com/third_party/github.com/isaacphi/mcp-language-server
+Version: @VERSION@
+License: BSD 3-Clause
+License File: LICENSE
+Upstream Git: https://github.com/isaacphi/mcp-language-server
+Description: mcp-language-server gives MCP enabled clients access to semantic tools like get definition, references, rename, and diagnostics.
