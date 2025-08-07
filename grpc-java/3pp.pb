@@ -5,7 +5,7 @@ create {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java"
       tag_pattern: "v%s"
     }
-    patch_version: "1"
+    patch_version: "2"
   }
   build {
     external_dep: "infra/3pp/tools/cmake/${platform}@3@3.31.8.chromium.8"
@@ -25,7 +25,7 @@ create {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java"
       tag_pattern: "v%s"
     }
-    patch_version: "1"
+    patch_version: "2"
   }
   build {
     external_dep: "infra/3pp/tools/cmake/linux-amd64@3@3.31.8.chromium.8"
@@ -46,7 +46,7 @@ create {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java"
       tag_pattern: "v%s"
     }
-    patch_version: "1"
+    patch_version: "2"
   }
   build {
     external_dep: "infra/3pp/tools/cmake/${platform}@3@3.31.8.chromium.8"
@@ -66,7 +66,7 @@ create {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java"
       tag_pattern: "v%s"
     }
-    patch_version: "1"
+    patch_version: "2"
   }
   build {
     external_dep: "infra/3pp/tools/cmake/${platform}@3@3.31.8.chromium.8"
