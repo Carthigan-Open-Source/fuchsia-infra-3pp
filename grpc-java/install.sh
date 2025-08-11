@@ -125,3 +125,18 @@ find . -name "*.jar" \
 # Copy the LICENSE file
 cp LICENSE "${PKG_DIR}"
 
+# --- Package and copy all required .proto files ---
+PROTO_INCLUDE_DIR="${PKG_DIR}/include"
+mkdir -p "${PROTO_INCLUDE_DIR}"
+
+cp -r "${PROTOBUF_INSTALL_DIR}/include/google" "${PROTO_INCLUDE_DIR}/"
+
+API_PROTO_PATH=$(find . -type f -path "*/google/api/annotations.proto" | head -n 1)
+
+if [[ -n "${API_PROTO_PATH}" ]]; then
+  GOOGLE_API_DIR=$(dirname "$(dirname "$(dirname "${API_PROTO_PATH}")")")
+  cp -r "${GOOGLE_API_DIR}/google" "${PROTO_INCLUDE_DIR}/"
+else
+  echo "WARNING: Could not find 'google/api/annotations.proto' in the source." >&2
+fi
+
