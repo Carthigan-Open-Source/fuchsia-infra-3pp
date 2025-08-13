@@ -6,6 +6,7 @@ create {
             repo: "https://github.com/isaacphi/mcp-language-server.git"
             tag_pattern: "v%s"
         }
+        patch_dir: "patches"
     }
 
     build {
