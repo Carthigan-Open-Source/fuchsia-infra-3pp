@@ -7,6 +7,7 @@ create {
             tag_pattern: "v%s"
         }
         patch_dir: "patches"
+        patch_version: "cr0"
     }
 
     build {
