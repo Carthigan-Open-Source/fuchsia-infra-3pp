@@ -15,7 +15,7 @@ done
 JAVA_BIN=$(find -L "${DEPS_PREFIX}" -type f -name java | head -n 1)
 
 export JAVA_HOME
-JAVA_HOME=$(dirname "$(dirname "${JAVA_BIN}")")
+export JAVA_HOME=$(dirname "$(dirname "$(realpath "${JAVA_BIN}")")")
 PROTOBUF_ARCHIVE=$(find "${DEPS_PREFIX}" -type f \( -name 'raw_source_0.zip' -o -name 'raw_source_0.tar.gz' \) | head -n 1)
 
 EXTRACT_DIR="protobuf_src"
@@ -48,15 +48,6 @@ if [ -f "${PROTOBUF_SRC_DIR}/CMakeLists.txt" ]; then
       "-DCMAKE_INSTALL_PREFIX=${PROTOBUF_INSTALL_DIR}"
       "-Dprotobuf_BUILD_TESTS=OFF"
     )
-    if [[ "$(uname -m)" == "x86_64" && "${GOARCH:-}" == "arm64" ]]; then
-      echo "Cross-compiling detected. Using clang for protoc build."
-      CMAKE_FLAGS+=("-DCMAKE_C_COMPILER=clang")
-      CMAKE_FLAGS+=("-DCMAKE_CXX_COMPILER=clang++")
-      CMAKE_FLAGS+=("-DCMAKE_TOOLCHAIN_FILE=")
-    else
-      CMAKE_FLAGS+=("-DCMAKE_C_COMPILER=/usr/bin/gcc")
-      CMAKE_FLAGS+=("-DCMAKE_CXX_COMPILER=/usr/bin/g++")
-    fi
     cmake "${CMAKE_FLAGS[@]}" "../${PROTOBUF_SRC_DIR}"
     if command -v nproc > /dev/null; then make -j"$(nproc)"; else make; fi
     make install
@@ -66,9 +57,16 @@ else
   (
     cd "${PROTOBUF_SRC_DIR}"
     if [ -f "./autogen.sh" ]; then ./autogen.sh; fi
-    unset CC CXX CPP CXXCPP CFLAGS CXXFLAGS LDFLAGS
+    unset CXX CPP CXXCPP CFLAGS CXXFLAGS LDFLAGS
     if [[ "$(uname)" == "Linux" ]]; then
-      ./configure --prefix="${PROTOBUF_INSTALL_DIR}" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu CXXFLAGS="-fPIC" CFLAGS="-fPIC"
+      HOST_ARCH=""
+      if [[ -n "${CC:-}" && "${CC}" == *aarch64* ]]; then
+        HOST_ARCH="aarch64-unknown-linux-gnu"
+      else
+        HOST_ARCH="x86_64-pc-linux-gnu"
+      fi
+      echo "Configuring protobuf for host: ${HOST_ARCH}"
+      ./configure --prefix="${PROTOBUF_INSTALL_DIR}" --build=x86_64-pc-linux-gnu --host="${HOST_ARCH}" CXXFLAGS="-fPIC" CFLAGS="-fPIC"
     else
       ./configure --prefix="${PROTOBUF_INSTALL_DIR}" CXXFLAGS="-fPIC" CFLAGS="-fPIC"
     fi
@@ -91,27 +89,11 @@ skipAndroid=true
 EOF
 
 chmod +x ./gradlew
-
-if [[ "$(uname -m)" == "x86_64" && "${GOARCH:-}" == "arm64" ]]; then
-  echo "Cross-compiling detected. Using 'env -i' with clang to create a clean build environment for Gradle."
-  CLEAN_LDFLAGS="-L${PROTOBUF_INSTALL_DIR}/lib -L${PROTOBUF_INSTALL_DIR}/lib64"
-  env -i \
-    PATH="${PATH}" \
-    HOME="${HOME}" \
-    LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
-    JAVA_HOME="${JAVA_HOME}" \
-    CC="clang" \
-    CXX="clang++" \
-    CXXFLAGS="${CXXFLAGS}" \
-    LDFLAGS="${CLEAN_LDFLAGS}" \
-    ./gradlew :grpc-compiler:build
-else
-  ./gradlew :grpc-compiler:build
-fi
+./gradlew :grpc-compiler:build
 
 mkdir -p "${PKG_DIR}/bin" "${PKG_DIR}/jars"
 
-SOURCE_PLUGIN=$(find compiler/build -type f -name "protoc-gen-grpc-java*" | head -n 1)
+SOURCE_PLUGIN=$(find compiler/build/exe -type f -name "protoc-gen-grpc-java" 2>/dev/null | head -n 1)
 DEST_PLUGIN="${PKG_DIR}/bin/protoc-gen-grpc-java"
 cp "${SOURCE_PLUGIN}" "${DEST_PLUGIN}"
 chmod +x "${DEST_PLUGIN}"
