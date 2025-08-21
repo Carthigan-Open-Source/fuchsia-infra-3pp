@@ -9,3 +9,4 @@ PREFIX="$1"
 
 # Delete all other platform tools except adb
 find . -mindepth 1 ! -name 'adb' -exec rm -rf {} +
+cp adb "${PREFIX}/"

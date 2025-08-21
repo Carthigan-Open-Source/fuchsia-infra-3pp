@@ -8,7 +8,7 @@ create {
             extension: ".zip"
         }
         unpack_archive: true
-        patch_version: "1"
+        patch_version: "2"
     }
 
     build{}
