@@ -3,6 +3,12 @@ create {
   source {
     git {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/project-chip/zap"
+      # Example tags that need to be parsed in the zap repository
+      #   refs/tags/v2025.07.24
+      #   refs/tags/v2025.07.24-nightly
+      #   refs/tags/v2025.08.27-nightly
+      # We match against non-nightly here, however a separate package
+      # matches nightly
       tag_pattern: "v%s"
     }
     patch_version: "1"
