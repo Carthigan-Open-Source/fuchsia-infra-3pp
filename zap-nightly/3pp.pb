@@ -42,7 +42,6 @@ create {
 
 upload {
   # share the push with the non-nightly zap
-  pkg_prefix: "fuchsia/third_party"
   pkg_name_override: "zap"
 }
 
