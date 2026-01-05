@@ -7,14 +7,27 @@ set -euxo pipefail
 
 PREFIX="$1"
 
-./autogen.sh
-./configure --disable-shared --disable-nftables --prefix=$PREFIX
+# Specify autoconf include path - it doesn't find pkg.m4 otherwise.
+autoreconf -fi -I /usr/share/aclocal
+
+if [ "$_3PP_PLATFORM" == linux-arm64 ] ; then
+    arch=arm
+    strip=aarch64-unknown-linux-gnu-strip
+else
+    arch=x86_64
+    strip=strip
+fi
+
+# This install is only supported on Linux -- enforced by platform_re in 3pp.pb
+os=linux
+
+./configure --host=$arch-$os --disable-shared --disable-nftables --prefix=$PREFIX
 
 make -j $(nproc)
 
 # `make install` would install the binary with symlinks to the same binary.
 # It also copies the man pages. We need only the binary, so it's copied
 # directly.
-strip iptables/xtables-legacy-multi
+$strip iptables/xtables-legacy-multi
 mkdir -p $PREFIX/bin
 cp iptables/xtables-legacy-multi $PREFIX/bin/
