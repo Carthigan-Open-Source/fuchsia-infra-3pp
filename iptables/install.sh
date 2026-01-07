@@ -5,6 +5,8 @@
 
 set -euxo pipefail
 
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
+
 PREFIX="$1"
 
 # Specify autoconf include path - it doesn't find pkg.m4 otherwise.
@@ -31,3 +33,9 @@ make -j $(nproc)
 $strip iptables/xtables-legacy-multi
 mkdir -p $PREFIX/bin
 cp iptables/xtables-legacy-multi $PREFIX/bin/
+
+cp COPYING "${PREFIX}"/LICENSE
+
+# Generate README.fuchsia while injecting the right version.
+sed -e 's|@VERSION@|'"${_3PP_VERSION}"'|g' \
+    "${SCRIPT_DIR}"/README.fuchsia.template > "${PREFIX}/README.fuchsia"
