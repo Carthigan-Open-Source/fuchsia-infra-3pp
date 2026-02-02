@@ -10,12 +10,48 @@ DEPS="$2"
 
 export PATH="$DEPS/bin:$PATH"
 
-# A commit made the cpio tool depend on `copy_file_range`,
+# A commit 97169cd6d95b3 made the cpio tool depend on `copy_file_range`,
 # which is not available in the older system headers we have in 3pp.
 # Revert that commit to avoid build failures.
-git config user.name "CIPD CI"
-git config user.email "foo@localhost"
-git revert 97169cd6d95b3 --no-edit
+#
+# NOTE: 3pp *sometimes* does not checkout the code as a git
+# Repository, so we can't reliably use the `git revert` command. Instead,
+# we apply the patch in reverse.
+patch -p1 -R <<'EOF'
+diff --git a/usr/gen_init_cpio.c b/usr/gen_init_cpio.c
+index ea4b9b5fed01..aa73afd3756c 100644
+--- a/usr/gen_init_cpio.c
++++ b/usr/gen_init_cpio.c
+@@ -354,6 +354,7 @@ static int cpio_mkfile(const char *name, const char *location,
+	int namesize;
+	unsigned int i;
+	uint32_t csum = 0;
++	ssize_t this_read;
+
+	mode |= S_IFREG;
+
+@@ -429,9 +430,19 @@ static int cpio_mkfile(const char *name, const char *location,
+		    push_pad(padlen(offset, 4)) < 0)
+			goto error;
+
++		if (size) {
++			this_read = copy_file_range(file, NULL, outfd, NULL, size, 0);
++			if (this_read > 0) {
++				if (this_read > size)
++					goto error;
++				offset += this_read;
++				size -= this_read;
++			}
++			/* short or failed copy falls back to read/write... */
++		}
++
+		while (size) {
+			unsigned char filebuf[65536];
+-			ssize_t this_read;
+			size_t this_size = MIN(size, sizeof(filebuf));
+
+			this_read = read(file, filebuf, this_size);
+EOF
 
 # Some ARM relocation definitions in the system header "elf.h" are missing,
 # again due to the 3pp infra being old.
@@ -50,8 +86,10 @@ sed -i 's/select HAVE_OBJTOOL/# select HAVE_OBJTOOL/' arch/x86/Kconfig
 ./scripts/config --disable MITIGATION_RETHUNK
 ./scripts/config --disable MITIGATION_SLS
 ./scripts/config --disable JUMP_LABEL
-./scripts/config --disable FTRACE
-./scripts/config --disable DYNAMIC_FTRACE
+# Fix missing STACK_FRAME_NON_STANDARD_FP definition by commenting it out
+# This is needed because the macro is defined in OBJTOOL headers, but we
+# disable OBJTOOL.
+sed -i 's/^STACK_FRAME_NON_STANDARD_FP/# &/' arch/x86/kernel/ftrace_64.S
 
 # Disable options to avoid pulling in OpenSSL as a dependency.
 ./scripts/config --set-str SYSTEM_TRUSTED_KEYS ""
@@ -63,6 +101,11 @@ sed -i 's/select HAVE_OBJTOOL/# select HAVE_OBJTOOL/' arch/x86/Kconfig
 ./scripts/config --disable CFG80211_REQUIRE_SIGNED_REGDB
 ./scripts/config --disable SYSTEM_TRUSTED_KEYRING
 ./scripts/config --disable SYSTEM_REVOCATION_LIST
+
+# Options to bundle the config into the bzImage to make future
+# investigation easier.
+./scripts/config --enable IKCONFIG
+./scripts/config --enable IKCONFIG_PROC
 
 # Enable options required by the sestarnix tests
 ## Enable Android Binder
@@ -82,6 +125,12 @@ sed -i 's/select HAVE_OBJTOOL/# select HAVE_OBJTOOL/' arch/x86/Kconfig
 ./scripts/config --enable USERFAULTFD
 ## Enable FUSE
 ./scripts/config --enable FUSE_FS
+## Enable ftrace
+./scripts/config --enable FTRACE_SYSCALLS
+./scripts/config --enable FTRACE
+./scripts/config --enable FUNCTION_TRACE_ARGS
+./scripts/config --enable FUNCTION_TRACER
+./scripts/config --enable HAVE_FUNCTION_GRAPH_TRACER
 
 # Build
 make olddefconfig
