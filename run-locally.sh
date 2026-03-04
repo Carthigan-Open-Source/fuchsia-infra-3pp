@@ -88,7 +88,7 @@ if ! [ -d "$SCRIPT_DIR/../chrome-infra-recipes/" ]; then
 fi
 cd ../chrome-infra-recipes
 
-echo "infra/recipe_bundles/chromium.googlesource.com/infra/infra git_revision:d79ac68b59395588c2d4d145a61dd3c0d1b9615f" > cipd.yaml
+echo "infra/recipe_bundles/chromium.googlesource.com/infra/infra refs/heads/main" > cipd.yaml
 cipd ensure -ensure-file cipd.yaml -root ./
 cd "$SCRIPT_DIR"
 
