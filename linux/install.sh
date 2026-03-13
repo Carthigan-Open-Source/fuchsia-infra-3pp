@@ -125,6 +125,8 @@ sed -i 's/^STACK_FRAME_NON_STANDARD_FP/# &/' arch/x86/kernel/ftrace_64.S
 ./scripts/config --enable USERFAULTFD
 ## Enable FUSE
 ./scripts/config --enable FUSE_FS
+## Enable OverlayFS
+./scripts/config --enable OVERLAY_FS
 ## Enable ftrace
 ./scripts/config --enable FTRACE_SYSCALLS
 ./scripts/config --enable FTRACE

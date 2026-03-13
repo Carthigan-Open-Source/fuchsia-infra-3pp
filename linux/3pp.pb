@@ -9,6 +9,7 @@ create {
                 val: "6.19-rc7"
             }
         }
+        patch_version: "1"
     }
 
 
