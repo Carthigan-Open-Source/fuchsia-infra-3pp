@@ -2,7 +2,7 @@ create {
   platform_re: "linux-amd64|mac-arm64"
   source {
     git {
-      repo: "https://github.com/google/bloaty"
+      repo: "https://fuchsia.googlesource.com/third_party/bloaty"
       fixed_commit: "e2fef510fcdc3334ed05fee495b11c7bb8e80b71"
     }
   }
