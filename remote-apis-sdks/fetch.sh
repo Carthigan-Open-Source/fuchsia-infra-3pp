@@ -17,16 +17,17 @@ readonly _REPO="https://fuchsia.googlesource.com/third_party/github.com/bazelbui
 
 # There are no release or tags.
 # Manually bump these as needed:
-readonly _COMMIT_ID="6f33c7354be3cdbae93e7fbfbcc5bd67f5f6bc53"
-readonly _REV=0
+readonly _COMMIT_ID="7ffd493e6686ccf246cd60f74000272815048278"
+# upstream/master branch, around 2026-06-10.
+readonly _REV=1
 
 function get_url() {
   # There are no releases to download.
   # Grab a snapshot of the source.
 cat <<EOF
 {
-  "url": [ "$_REPO/archive/$_COMMIT_ID.zip" ],
-  "ext": ".zip"
+  "url": [ "$_REPO/+archive/$_COMMIT_ID.tar.gz" ],
+  "ext": ".tar.gz"
 }
 EOF
 }
