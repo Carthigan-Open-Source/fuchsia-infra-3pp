@@ -14,7 +14,7 @@ import urllib.request
 # Check for new versions at the following URL:
 # https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
 # Change this line when a new version is released.
-_VERSION = '13.3.rel1'
+_VERSION = '15.2.rel1'
 
 # Often this line needs to be changed with new versions as well.
 _URL = 'https://developer.arm.com/-/media/Files/downloads/gnu/{version}/binrel/arm-gnu-toolchain-{version}-{platform}-arm-none-eabi{ext}'
@@ -37,7 +37,6 @@ def get_download_url(version, platform):
     platform_part = {
         'linux-amd64': 'x86_64',
         'linux-arm64': 'aarch64',
-        'mac-amd64': 'darwin-x86_64',
         'mac-arm64': 'darwin-arm64',
         'windows-amd64': 'mingw-w64-i686',
     }[platform]
