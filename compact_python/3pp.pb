@@ -3,7 +3,7 @@ create {
   source {
     cipd {
       pkg: "infra/3pp/tools/cpython3/${platform}"
-      default_version: "2@3.8.10.chromium.26"
+      default_version: "3@3.11.9.chromium.37"
       original_download_url: "https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/cpython3/${platform}/+/version:${version}"
     }
     patch_version: "2"
