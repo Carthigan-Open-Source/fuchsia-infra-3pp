@@ -4,11 +4,10 @@ create {
     source {
         url {
             download_url: "https://dl.google.com/android/repository/platform-tools-latest-linux.zip"
-            version: "36.0.0"
+            version: "37.0.0"
             extension: ".zip"
         }
         unpack_archive: true
-        patch_version: "2"
     }
 
     build{}
