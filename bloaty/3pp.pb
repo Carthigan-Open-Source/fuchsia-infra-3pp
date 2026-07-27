@@ -3,7 +3,7 @@ create {
   source {
     git {
       repo: "https://fuchsia.googlesource.com/third_party/bloaty"
-      fixed_commit: "e2fef510fcdc3334ed05fee495b11c7bb8e80b71"
+      fixed_commit: "4a601b636e2347322d0371c8bf8ca5eaeaca4bac"
     }
   }
   build {
