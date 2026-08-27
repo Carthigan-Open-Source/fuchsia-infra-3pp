@@ -1,0 +1,8 @@
+Name: Pyrefly
+URL: https://fuchsia.googlesource.com/third_party/github.com/facebook/pyrefly
+Version: @VERSION@
+License: MIT
+License File: LICENSE
+Upstream Git: https://github.com/facebook/pyrefly
+Description:
+A fast Python tool natively compiled for 3pp ingestion.
