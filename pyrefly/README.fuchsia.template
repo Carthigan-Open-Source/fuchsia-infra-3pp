@@ -5,4 +5,4 @@ License: MIT
 License File: LICENSE
 Upstream Git: https://github.com/facebook/pyrefly
 Description:
-A fast Python tool natively compiled for 3pp ingestion.
+A fast type checker and language server for Python, written in Rust.
