@@ -16,10 +16,11 @@ create {
         val: "1.3.2"
       }
     }
-    # Earlier uploads of this package contained the raw source tree instead
-    # of a compiled binary. The patch version guarantees that the first
-    # correctly built package gets a fresh, distinguishable version tag.
-    patch_version: "1"
+    # Bump the patch version whenever the build changes so 3pp rebuilds an
+    # already-uploaded version with a distinguishable tag. History:
+    # "1": first compiled build (earlier uploads were the raw source tree).
+    # "2": jemalloc built for 64K pages on linux-arm64.
+    patch_version: "2"
   }
 
   build {

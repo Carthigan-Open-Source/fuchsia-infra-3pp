@@ -16,7 +16,13 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 # cross-compiled. Map the 3pp platform to a Rust target triple.
 case "${_3PP_PLATFORM}" in
   linux-amd64) TARGET=x86_64-unknown-linux-gnu ;;
-  linux-arm64) TARGET=aarch64-unknown-linux-gnu ;;
+  linux-arm64)
+    TARGET=aarch64-unknown-linux-gnu
+    # Build jemalloc for 64 KiB pages so the binary also runs on aarch64
+    # kernels with 64K pages (it still works with 4K pages). Upstream pyrefly
+    # release builds set this too; without it the binary segfaults there.
+    export JEMALLOC_SYS_WITH_LG_PAGE=16
+    ;;
   *)
     echo "Unsupported platform: ${_3PP_PLATFORM}" >&2
     exit 1
