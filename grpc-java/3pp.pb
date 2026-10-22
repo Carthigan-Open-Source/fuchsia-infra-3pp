@@ -1,5 +1,6 @@
 create {
-  platform_re: "linux-amd64"
+  platform_re: "TODO: b/576628373 - Re-enable on linux-amd64"
+  # platform_re: "linux-amd64"
   source {
     git {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java"
@@ -19,7 +20,8 @@ create {
 }
 
 create {
-  platform_re: "mac-arm64"
+  platform_re: "TODO: b/576628373 - Re-enable on mac-arm64"
+  # platform_re: "mac-arm64"
   source {
     git {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java"
@@ -39,7 +41,8 @@ create {
 }
 
 create {
-  platform_re: "mac-amd64"
+  platform_re: "TODO: b/576628373 - Re-enable on mac-amd64"
+  # platform_re: "mac-amd64"
   source {
     git {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/grpc/grpc-java"
