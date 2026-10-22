@@ -1,5 +1,6 @@
 create {
-  platform_re: "linux-amd64"
+  platform_re: "TODO: b/576627271 - Re-enable on linux-amd64"
+  # platform_re: "linux-amd64"
   source {
     git {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/project-chip/zap"
@@ -24,7 +25,9 @@ create {
 }
 
 create {
-  platform_re: "linux-arm64|mac-amd64|mac-arm64|windows-amd64"
+  # TODO: b/576627271 - Re-enable on linux-arm64 and windows-amd64.
+  # platform_re: "linux-arm64|mac-amd64|mac-arm64|windows-amd64"
+  platform_re: "mac-amd64|mac-arm64"
   source {
     git {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/project-chip/zap"
