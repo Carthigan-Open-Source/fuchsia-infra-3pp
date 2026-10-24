@@ -10,8 +10,15 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 PREFIX="$1"
 DEPS="$2"
 
+# `go build -o` uses the output name verbatim, so add the extension Windows
+# needs to recognize the binary as executable.
+EXE=""
+if [[ "${_3PP_PLATFORM}" == windows-* ]]; then
+  EXE=".exe"
+fi
+
 "$DEPS/bin/go" mod tidy
-"$DEPS/bin/go" build -o "${PREFIX}/bazelisk" .
+"$DEPS/bin/go" build -o "${PREFIX}/bazelisk${EXE}" .
 
 cp LICENSE "${PREFIX}"/LICENSE
 

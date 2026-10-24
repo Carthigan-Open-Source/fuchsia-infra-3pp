@@ -5,7 +5,7 @@ create {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/bazelisk"
       tag_pattern: "v%s"
     }
-    patch_version: "1"
+    patch_version: "2"
   }
 
   build {
@@ -24,7 +24,7 @@ create {
       repo: "https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/bazelisk"
       tag_pattern: "v%s"
     }
-    patch_version: "1"
+    patch_version: "2"
   }
 
   build {
