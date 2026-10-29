@@ -22,8 +22,14 @@ python3 -m venv "${VENV_DIR}"
 
 # Install black and its dependencies into the venv.
 # The `.` installs the black package from the current source directory.
+# When 3pp deploys a cached git source package from CIPD, `.git` is excluded
+# and `.git_archival.txt` placeholders are unexpanded, so hatch-vcs /
+# setuptools-scm requires the version via environment variables. Both are set
+# because newer setuptools-scm delegates to vcs-versioning.
 "${VENV_DIR}/bin/python" -m pip install --upgrade pip
-"${VENV_DIR}/bin/python" -m pip install .[colorama]
+SETUPTOOLS_SCM_PRETEND_VERSION="${_3PP_VERSION}" \
+VCS_VERSIONING_PRETEND_VERSION="${_3PP_VERSION}" \
+    "${VENV_DIR}/bin/python" -m pip install .[colorama]
 
 # Create a wrapper script to execute black from the venv.
 # We explicitly call the venv's python to run the black script. This
