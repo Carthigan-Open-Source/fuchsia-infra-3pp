@@ -1,3 +1,4 @@
+# LINT.IfChange
 Name: Bazel
 URL: https://bazel.build
 Version: @BAZEL_VERSION@
@@ -11,3 +12,4 @@ Local Modifications:
 This package includes the pre-extracted install_base from the binary,
 as well as a wrapper script used to launch the program with it and its
 own embedded JRE. See https://fxbug.dev/105083 for details.
+# LINT.ThenChange(/bazel-previous-release/README.fuchsia.template, /bazel-prerelease/README.fuchsia.template)

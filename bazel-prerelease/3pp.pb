@@ -1,3 +1,4 @@
+# LINT.IfChange
 # For Linux and Mac the download is a self-contained executable, not
 # packaged in a tarball or zipfile. For Windows the download is a
 # zipfile containing a self-contained executable. This explains the
@@ -38,3 +39,4 @@ create {
 }
 
 upload {}
+# LINT.ThenChange(/bazel/3pp.pb, /bazel-previous-release/3pp.pb)

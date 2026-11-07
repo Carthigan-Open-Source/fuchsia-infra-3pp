@@ -3,6 +3,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# LINT.IfChange
+
 set -exo pipefail
 
 # This runs in a new empty directory, unpack the CIPD package to verify
@@ -65,3 +67,5 @@ if grep -F "Extracting" stdout.txt; then
 fi
 
 echo "All good!"
+
+# LINT.ThenChange(/bazel-previous-release/verify.sh, /bazel-prerelease/verify.sh)

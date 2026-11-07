@@ -3,6 +3,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# LINT.IfChange
+
 set -e
 set -x
 set -o pipefail
@@ -61,6 +63,7 @@ cp "${_BAZEL_BIN}" "${PREFIX}/bazel-real"
 chmod a+x "${PREFIX}/bazel-real" "${PREFIX}/bazel"
 
 # Generate README.fuchsia while injecting the right version.
-sed -e 's|@BAZEL_VERSION@|'"${_3PP_VERSION}"'|g' \
+sed -e '/^# LINT\./d' -e 's|@BAZEL_VERSION@|'"${_3PP_VERSION}"'|g' \
     "${SCRIPT_DIR}"/README.fuchsia.template > "${PREFIX}/README.fuchsia"
 
+# LINT.ThenChange(/bazel/install.sh, /bazel-previous-release/install.sh)

@@ -3,6 +3,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# LINT.IfChange
+
 # A wrapper script to run a Bazel binary with its pre-extracted
 # install_base and its embedded JRE. It avoids extracting 164 MiB of
 # data to the output_user_root the first time it is invoked, and
@@ -91,3 +93,5 @@ exec "${BAZEL_INSTALL_DIR}/bazel-real" \
   --install_base="${BAZEL_INSTALL_DIR}/install_base" \
   --server_javabase="${BAZEL_INSTALL_DIR}/install_base/embedded_tools/jdk" \
   "$@"
+
+# LINT.ThenChange(/bazel/bazel_wrapper_script.bash, /bazel-previous-release/bazel_wrapper_script.bash)

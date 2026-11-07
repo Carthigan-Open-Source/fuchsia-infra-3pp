@@ -3,6 +3,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# LINT.IfChange
+
 import argparse
 import html.parser
 import json
@@ -12,10 +14,11 @@ import urllib.request
 
 # NOTE: There are three potential sources for Bazel binaries:
 #
-# - The latest stable release (e.g. 5.3.2 currently), available from GitHub,
-#   and whose version is obtainable from the following API file:
+# - Official stable releases (both the latest major release track and the
+#   previous major maintenance release track), available from GitHub and
+#   queried via:
 #
-#     https://api.github.com/repos/bazelbuild/bazel/releases/latest
+#     https://api.github.com/repos/bazelbuild/bazel/releases?per_page=100
 #
 # - The latest pre-release binary, which are no longer available from GitHub.
 #   Since there is no API to get it, the latest version and corresponding
@@ -31,12 +34,13 @@ import urllib.request
 # configuration variable below, which should be one of the following constants:
 _BAZEL_VERSION_LATEST_PRERELEASE = "latest-prerelease"
 _BAZEL_VERSION_LATEST_RELEASE = "latest-release"
+_BAZEL_VERSION_PREVIOUS_RELEASE = "previous-release"
 _BAZEL_VERSION_RELEASE_CANDIDATE = "6.0.0/rc4"  # Must be <version>/<candidate>
 
 # This value is used to auto-detect which version to fetch
-# by looking at the name of this script's parent directory. which
-# can be either "bazel" or "bazel-prerelease". This allows generating
-# CIPD packages for both versions using a simple directory symlink.
+# by looking at the name of this script's parent directory, which
+# can be "bazel", "bazel-previous-release", or "bazel-prerelease". This
+# allows generating CIPD packages for each version track using the same script.
 _BAZEL_VERSION_AUTO_DETECT = "auto-detect"
 
 # Which Bazel binary to download, see notes above.
@@ -47,6 +51,7 @@ assert _BAZEL_VERSION in (
     _BAZEL_VERSION_AUTO_DETECT,
     _BAZEL_VERSION_LATEST_PRERELEASE,
     _BAZEL_VERSION_LATEST_RELEASE,
+    _BAZEL_VERSION_PREVIOUS_RELEASE,
     _BAZEL_VERSION_RELEASE_CANDIDATE,
 )
 
@@ -107,16 +112,44 @@ class BazelPreReleaseHtmlParser(html.parser.HTMLParser):
 
 
 def auto_detect_bazel_version():
-    """Auto-detect correct _BAZEL_VERSION value base on current script directory name."""
+    """Auto-detect correct _BAZEL_VERSION value based on current script directory name."""
     script_dir_name = os.path.basename(os.path.dirname(__file__))
     version = {
         "bazel": _BAZEL_VERSION_LATEST_RELEASE,
+        "bazel-previous-release": _BAZEL_VERSION_PREVIOUS_RELEASE,
         "bazel-prerelease": _BAZEL_VERSION_LATEST_PRERELEASE,
     }.get(script_dir_name)
     assert (
         version is not None
     ), f"Unknown name of parent directory {script_dir_name}, cannot auto-detect Bazel version!"
     return version
+
+
+_STABLE_TAG_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+
+
+def get_latest_stable_release(major_offset=0):
+    """Return latest stable X.Y.Z tag for (max_major - major_offset)."""
+    # Assumes the latest release of the target major is among the 100 most
+    # recent GitHub releases (which also include RCs and older LTS patches).
+    with urllib.request.urlopen(
+        "https://api.github.com/repos/bazelbuild/bazel/releases?per_page=100"
+    ) as response:
+        releases = json.load(response)
+    versions = []
+    for release in releases:
+        if release.get("draft") or release.get("prerelease"):
+            continue
+        match = _STABLE_TAG_RE.match(release.get("tag_name", ""))
+        if match:
+            versions.append((tuple(int(g) for g in match.groups()), release["tag_name"]))
+    assert versions, "No stable X.Y.Z Bazel releases found!"
+    target_major = max(v[0][0] for v in versions) - major_offset
+    candidates = [v for v in versions if v[0][0] == target_major]
+    assert (
+        candidates
+    ), f"No stable Bazel releases found for major version {target_major}!"
+    return max(candidates, key=lambda v: v[0])[1]
 
 
 def get_bazel_version():
@@ -163,14 +196,9 @@ def do_latest():
             prerelease_parser.feed(input.read().decode("utf-8"))
         print(prerelease_parser.version)
     elif bazel_version == _BAZEL_VERSION_LATEST_RELEASE:
-        # This codes get the latest official release tag directly instead.
-        print(
-            json.load(
-                urllib.request.urlopen(
-                    "https://api.github.com/repos/bazelbuild/bazel/releases/latest"
-                )
-            )["tag_name"]
-        )
+        print(get_latest_stable_release(major_offset=0))
+    elif bazel_version == _BAZEL_VERSION_PREVIOUS_RELEASE:
+        print(get_latest_stable_release(major_offset=1))
     else:
         assert (
             False
@@ -269,3 +297,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# LINT.ThenChange(/bazel-previous-release/fetch.py, /bazel-prerelease/fetch.py)

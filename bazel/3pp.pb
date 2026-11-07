@@ -1,3 +1,4 @@
+# LINT.IfChange
 # For Linux and Mac the download is a self-contained executable, not
 # packaged in a tarball or zipfile. For Windows the download is a
 # zipfile containing a self-contained executable. This explains the
@@ -9,6 +10,8 @@ create {
     script { name: "fetch.py" }
     unpack_archive: false
     cpe_base_address: "cpe:/a:google:bazel"
+    # Must match bazel-previous-release/3pp.pb since both upload to the same
+    # "bazel" CIPD package.
     patch_version: "8"
   }
 
@@ -29,6 +32,8 @@ create {
     script { name: "fetch.py" }
     unpack_archive: true
     cpe_base_address: "cpe:/a:google:bazel"
+    # Must match bazel-previous-release/3pp.pb since both upload to the same
+    # "bazel" CIPD package.
     patch_version: "8"
   }
 
@@ -38,3 +43,4 @@ create {
 }
 
 upload {}
+# LINT.ThenChange(/bazel-previous-release/3pp.pb, /bazel-prerelease/3pp.pb)

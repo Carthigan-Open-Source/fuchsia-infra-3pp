@@ -2,6 +2,9 @@
 # Copyright 2022 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+
+# LINT.IfChange
+
 set -eo pipefail
 
 # This script can be used to test the 'install.sh' and 'verify'sh'
@@ -55,3 +58,5 @@ echo ""
 
 # Verify archive content
 (cd "${VERIFY_DIR}" && _3PP_VERSION="${BAZEL_VERSION}" "${SCRIPT_DIR}"/verify.sh "${ARCHIVE}")
+
+# LINT.ThenChange(/bazel-previous-release/test_locally.sh, /bazel-prerelease/test_locally.sh)
