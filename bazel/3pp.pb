@@ -12,7 +12,7 @@ create {
     cpe_base_address: "cpe:/a:google:bazel"
     # Must match bazel-previous-release/3pp.pb since both upload to the same
     # "bazel" CIPD package.
-    patch_version: "8"
+    patch_version: "9"
   }
 
   build {}
@@ -34,7 +34,7 @@ create {
     cpe_base_address: "cpe:/a:google:bazel"
     # Must match bazel-previous-release/3pp.pb since both upload to the same
     # "bazel" CIPD package.
-    patch_version: "8"
+    patch_version: "9"
   }
 
   package {
