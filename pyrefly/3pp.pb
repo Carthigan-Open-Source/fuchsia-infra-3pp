@@ -1,6 +1,4 @@
 create {
-  # Linux only for now: the Fuchsia build runs on Linux hosts, and Rust
-  # builds on the Mac 3pp builders need extra toolchain setup.
   platform_re: "linux-amd64|linux-arm64"
   source {
     git {
@@ -20,7 +18,8 @@ create {
     # already-uploaded version with a distinguishable tag. History:
     # "1": first compiled build (earlier uploads were the raw source tree).
     # "2": jemalloc built for 64K pages on linux-arm64.
-    patch_version: "2"
+    # "3": add mac-arm64 and windows-amd64 builds.
+    patch_version: "3"
   }
 
   build {
@@ -48,6 +47,59 @@ create {
     # version used by 3pp is too old (CentOS 7, with glibc 2.17) in order
     # to comply with PEP 599.
     no_docker_env: true
+  }
+
+  package {
+    version_file: ".versions/pyrefly.version"
+  }
+}
+
+create {
+  platform_re: "mac-arm64"
+  source {
+    git {
+      repo: "https://fuchsia.googlesource.com/third_party/github.com/facebook/pyrefly"
+      tag_pattern: "%s"
+      version_restriction {
+        op: EQ
+        val: "1.3.2"
+      }
+    }
+    patch_version: "3"
+  }
+
+  build {
+    external_tool: "fuchsia/third_party/clang/${platform}@git_revision:3493720eca95cf844a8d7e58fdd12e0e5644e7d0"
+    external_tool: "fuchsia/third_party/rust/host/${platform}@git_revisions:8ab9fdff5a91b9f2b5ed57fb0275452d9a0d0280,5b897d9b57494ef37615cd9af88507a212ab5703"
+    external_tool: "fuchsia/third_party/rust/target/aarch64-apple-darwin@git_revisions:8ab9fdff5a91b9f2b5ed57fb0275452d9a0d0280,5b897d9b57494ef37615cd9af88507a212ab5703"
+    external_tool: "fuchsia/third_party/make/${platform}@version:4.3"
+    install: ["install.sh"]
+  }
+
+  package {
+    version_file: ".versions/pyrefly.version"
+  }
+}
+
+create {
+  platform_re: "windows-amd64"
+  source {
+    git {
+      repo: "https://fuchsia.googlesource.com/third_party/github.com/facebook/pyrefly"
+      tag_pattern: "%s"
+      version_restriction {
+        op: EQ
+        val: "1.3.2"
+      }
+    }
+    patch_version: "3"
+  }
+
+  build {
+    external_tool: "fuchsia/third_party/clang/${platform}@git_revision:3493720eca95cf844a8d7e58fdd12e0e5644e7d0"
+    external_tool: "fuchsia/third_party/rust/host/${platform}@git_revisions:8ab9fdff5a91b9f2b5ed57fb0275452d9a0d0280,5b897d9b57494ef37615cd9af88507a212ab5703"
+    external_tool: "fuchsia/third_party/rust/target/x86_64-pc-windows-msvc@git_revisions:8ab9fdff5a91b9f2b5ed57fb0275452d9a0d0280,5b897d9b57494ef37615cd9af88507a212ab5703"
+    install: ["install.sh"]
   }
 
   package {
