@@ -13,31 +13,25 @@ trap "rm -rf $tempdir" EXIT
 
 cipd pkg-deploy "$pkg" -root "$tempdir"
 
-# TODO(olivernewman): The black prebuilts dynamically link against a version of
-# glibc that isn't available on the docker images used for verification by 3pp.
-if [[ "$(uname -s)" == "Linux" ]]; then
-  echo "Skipping verification on Linux due to potential glibc incompatibility"
-  exit 0
-fi
-
-# mac-arm64 prebuilt binary requires Rosetta to run because it is an x64 binary,
-# but Rosetta is not guaranteed to be available on infra bots.
-if [[ "$(uname -s)" == "Darwin" &&  "$(uname -m)" == "arm64" ]]; then
-  echo "Skipping verification on mac-arm64 due to the dependency on Rosetta"
-  exit 0
+# In the 3pp verification environment, the external_tool cpython3 is unpacked in
+# ../tools_prefix/bin relative to the verify working directory.
+if [[ -d "../tools_prefix/bin" ]]; then
+  export PATH="$(cd ../tools_prefix/bin && pwd):$PATH"
 fi
 
 black="$tempdir/black"
 
 unformatted="
-def func(  bar, baz) :
+def func[T](  bar: T, baz: T) -> T :
   print(
 'I am not formatted correctly :(')
+  return bar
 "
 echo "$unformatted" > "$tempdir/unformatted.py"
 
-formatted='def func(bar, baz):
-    print("I am formatted correctly!")'
+formatted='def func[T](bar: T, baz: T) -> T:
+    print("I am formatted correctly!")
+    return bar'
 echo "$formatted" > "$tempdir/formatted.py"
 
 if ! "$black" --check --diff "$tempdir/formatted.py"; then
@@ -47,6 +41,12 @@ fi
 
 if "$black" --check "$tempdir/unformatted.py"; then
   echo "Expected black --check to fail on a badly formatted file"
+  exit 1
+fi
+
+"$black" "$tempdir/unformatted.py"
+if ! "$black" --check --diff "$tempdir/unformatted.py"; then
+  echo "Expected black to format unformatted.py in place (including --safe AST check)"
   exit 1
 fi
 
