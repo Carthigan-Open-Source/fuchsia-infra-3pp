@@ -1,9 +1,9 @@
 Name: anneal
-URL: https://fuchsia.googlesource.com/third_party/github.com/google/zerocopy
+URL: https://fuchsia.googlesource.com/third_party/github.com/google/anneal
 Version: @VERSION@
 License: MIT, Apache-2.0, BSD-2-Clause
 License File: LICENSE
-Upstream Git: https://github.com/google/zerocopy/tree/main/anneal
+Upstream Git: https://github.com/google/anneal
 Description:
 Hermetic Anneal formal-verification frontend (`cargo-anneal` built with
 `--no-default-features` and `anneal-rustc-capture`) bundled with the minimal

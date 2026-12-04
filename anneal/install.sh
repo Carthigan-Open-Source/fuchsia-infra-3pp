@@ -50,18 +50,17 @@ tar -xzf "${RUSTC_TGZ}" -C "${RUST_LIC_DIR}" --strip-components=1 \
   "rustc-nightly-${TARGET}/COPYRIGHT" \
   "rustc-nightly-${TARGET}/LICENSE-MIT"
 
-# Unpack Anneal sources (`google/zerocopy` full archive OR Copybara `anneal/` projection).
+# Unpack Anneal sources (`google/anneal` root archive) and strip the excluded
+# `experimental/` incubator directory before building.
 SRC_STAGE="${WORK_ROOT}/src"
 mkdir -p "${SRC_STAGE}"
-tar -xzf "zerocopy-anneal.tar.gz" -C "${SRC_STAGE}"
-if [[ -f "${SRC_STAGE}/anneal/Cargo.toml" ]]; then
-  ANNEAL_DIR="${SRC_STAGE}/anneal"
-elif [[ -f "${SRC_STAGE}/Cargo.toml" ]]; then
-  ANNEAL_DIR="${SRC_STAGE}"
-else
-  echo "Could not locate Anneal Cargo.toml inside zerocopy-anneal.tar.gz" >&2
+tar -xzf "anneal.tar.gz" -C "${SRC_STAGE}"
+if [[ ! -f "${SRC_STAGE}/Cargo.toml" ]]; then
+  echo "Could not locate Anneal Cargo.toml at root of anneal.tar.gz" >&2
   exit 1
 fi
+ANNEAL_DIR="${SRC_STAGE}"
+rm -rf "${ANNEAL_DIR}/experimental"
 
 # Locate Fuchsia clang's static libunwind.a and synthesize a build-time linker shim
 # so pinned nightly rustc_private builds satisfy rustc's `-lgcc_s` against

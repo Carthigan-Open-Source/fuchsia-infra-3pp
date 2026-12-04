@@ -6,8 +6,8 @@
 """3pp source fetcher for Anneal (`cargo-anneal` + `anneal-rustc-capture` + sysroot).
 
 Sources assembled into `$CWD` (`unpack_archive` intentionally disabled):
-1. `zerocopy-anneal.tar.gz`: Anneal sources from `google/zerocopy` on GoB
-   (`b/588450455` / `fxrev.dev/2000540` Copybara mirror projecting `anneal/`).
+1. `anneal.tar.gz`: Anneal sources from `google/anneal` (`main` branch) on GoB
+   (`b/592038393`).
 2. Pinned `nightly-2026-05-31` (`1.98.0-nightly`, `f8a08b688cbe60acc386ed1fbd1b7cbaaf5576b1`)
    components (`rustc`, `rust-std`, `rustc-dev`, `cargo`), whose SHA-256
    digests `install.sh` verifies.
@@ -18,16 +18,17 @@ import json
 import os
 import sys
 
-# Matches `trusted/cargo-anneal/Cargo.toml` package version + pinned nightly
-# date + pinned `google/zerocopy` GoB mirror commit prefix.
-_CRATE_VERSION = "0.2.0-alpha.11"
+# Release line + pinned nightly date + pinned `google/anneal` (`main`) commit
+# prefix. (`trusted/cargo-anneal/Cargo.toml` stays `0.0.0-dev` on `main` and is
+# stamped only during release packaging.)
+_ANNEAL_VERSION = "0.2.0-alpha.15"
 _RUST_NIGHTLY_DATE = "2026-05-31"
-_ZEROCOPY_REV = "4a066db8b617374b01c9a915191a3d76803f501a"
-_DEFAULT_VERSION = f"{_CRATE_VERSION}.{_RUST_NIGHTLY_DATE.replace('-', '')}.{_ZEROCOPY_REV[:12]}"
+_ANNEAL_REV = "b7c4bf00860f7ecdc58a31c5e9fe59acecb29513"
+_DEFAULT_VERSION = f"{_ANNEAL_VERSION}.{_RUST_NIGHTLY_DATE.replace('-', '')}.{_ANNEAL_REV[:12]}"
 
-# Live Copybara mirror of `google/zerocopy:main` projecting `anneal/` (b/588450455).
-_ZEROCOPY_GOB_REPO = (
-    "https://fuchsia.googlesource.com/third_party/github.com/google/zerocopy"
+# Live GoB mirror of `google/anneal` (`main` branch, b/592038393).
+_ANNEAL_GOB_REPO = (
+    "https://fuchsia.googlesource.com/third_party/github.com/google/anneal"
 )
 
 # Rust target triple for each supported 3pp platform.
@@ -46,14 +47,14 @@ def do_get_url(version: str, platform: str) -> int:
         print(f"Unsupported 3pp platform for anneal: {platform}", file=sys.stderr)
         return 1
 
-    # Extract commit/ref from `<crate>.<YYYYMMDD>.<git_rev>` or default to pinned SHA.
+    # Extract commit/ref from `<release>.<YYYYMMDD>.<git_rev>` or default to pinned SHA.
     parts = version.split(".")
-    rev = parts[-1] if len(parts) >= 4 and len(parts[-1]) >= 12 else _ZEROCOPY_REV
-    if rev == _ZEROCOPY_REV[: len(rev)]:
-        rev = _ZEROCOPY_REV
+    rev = parts[-1] if len(parts) >= 4 and len(parts[-1]) >= 12 else _ANNEAL_REV
+    if rev == _ANNEAL_REV[: len(rev)]:
+        rev = _ANNEAL_REV
 
-    urls = [f"{_ZEROCOPY_GOB_REPO}/+archive/{rev}.tar.gz"]
-    names = ["zerocopy-anneal.tar.gz"]
+    urls = [f"{_ANNEAL_GOB_REPO}/+archive/{rev}.tar.gz"]
+    names = ["anneal.tar.gz"]
 
     triple = _PLATFORM_TRIPLES[platform]
     base_url = f"https://static.rust-lang.org/dist/{_RUST_NIGHTLY_DATE}"

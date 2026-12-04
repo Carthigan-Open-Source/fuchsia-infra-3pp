@@ -12,7 +12,7 @@ create {
   platform_re: "linux-amd64"
 
   source {
-    # Multi-archive fetcher: `google/zerocopy` GoB Copybara mirror (b/588450455)
+    # Multi-archive fetcher: `google/anneal` GoB mirror (`main`, b/592038393)
     # plus pinned `nightly-2026-05-31` (`rustc 1.98.0-nightly f8a08b688`)
     # components (`rustc`, `rust-std`, `rustc-dev`, `cargo`).
     script { name: "fetch.py" }
