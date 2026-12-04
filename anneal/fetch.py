@@ -21,9 +21,9 @@ import sys
 # Release line + pinned nightly date + pinned `google/anneal` (`main`) commit
 # prefix. (`trusted/cargo-anneal/Cargo.toml` stays `0.0.0-dev` on `main` and is
 # stamped only during release packaging.)
-_ANNEAL_VERSION = "0.2.0-alpha.15"
+_ANNEAL_VERSION = "0.2.0-alpha.16"
 _RUST_NIGHTLY_DATE = "2026-05-31"
-_ANNEAL_REV = "b7c4bf00860f7ecdc58a31c5e9fe59acecb29513"
+_ANNEAL_REV = "8e11dc48c59aa7c424bfe855aafac4a9766523b8"
 _DEFAULT_VERSION = f"{_ANNEAL_VERSION}.{_RUST_NIGHTLY_DATE.replace('-', '')}.{_ANNEAL_REV[:12]}"
 
 # Live GoB mirror of `google/anneal` (`main` branch, b/592038393).
