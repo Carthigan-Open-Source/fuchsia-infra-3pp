@@ -1,0 +1,9 @@
+Name: pathspec
+URL: https://us-python.pkg.dev/chrome-python-ar/chrome-python-ar/simple/pathspec/
+Version: @VERSION@
+License: MPL-2.0
+License File: LICENSE
+Upstream Git: https://github.com/cpburnz/python-pathspec
+Description:
+Utility library for gitignore-style pattern matching of file paths, packaged as
+a pure-Python wheel for Fuchsia build tooling.

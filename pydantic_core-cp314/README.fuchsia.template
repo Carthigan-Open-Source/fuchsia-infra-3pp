@@ -1,0 +1,9 @@
+Name: pydantic_core
+URL: https://us-python.pkg.dev/chrome-python-ar/chrome-python-ar/simple/pydantic-core/
+Version: @VERSION@
+License: MIT
+License File: LICENSE
+Upstream Git: https://github.com/pydantic/pydantic-core
+Description:
+Core validation and serialization extension for Pydantic, packaged as a
+Python 3.14 wheel for Fuchsia build tooling.
