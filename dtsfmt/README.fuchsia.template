@@ -1,0 +1,9 @@
+Name: dtsfmt
+URL: https://fuchsia.googlesource.com/third_party/github.com/mskelton/dtsfmt/
+Version: @VERSION@
+License: ISC, MIT
+License File: LICENSE, tree-sitter-devicetree/LICENSE
+Upstream Git: https://github.com/mskelton/dtsfmt/
+Description:
+Auto formatter for device tree files.
+

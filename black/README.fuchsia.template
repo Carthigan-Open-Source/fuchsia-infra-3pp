@@ -1,0 +1,8 @@
+Name: black
+URL: https://fuchsia.googlesource.com/third_party/github.com/psf/black
+Version: @VERSION@
+License: MIT License
+License File: LICENSE
+Upstream Git: https://github.com/psf/black
+Description:
+Python code formatter

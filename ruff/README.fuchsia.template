@@ -1,0 +1,9 @@
+Name: Ruff
+URL: https://fuchsia.googlesource.com/third_party/github.com/astral-sh/ruff
+Version: @VERSION@
+License:
+MIT, BSD Zero Clause, BSD Three Clause, Apache, and others, see LICENSE file for details.
+License File: LICENSE
+Upstream Git: https://github.com/astral-sh/ruff
+Description:
+An extremely fast Python linter and code formatter, written in Rust.

@@ -1,0 +1,10 @@
+Name: SELinux checkpolicy
+URL: https://fuchsia.googlesource.com/third_party/github.com/SELinuxProject/selinux
+Version: @VERSION@
+License: GPL-2.0 and LGPL-2.1
+License File: LICENSE
+Upstream Git: https://github.com/SELinuxProject/selinux
+Description:
+SELinux binary policy compiler (checkpolicy) and statically linked libsepol
+built from SELinuxProject/selinux, used at build time for Starnix SELinux
+test policies.

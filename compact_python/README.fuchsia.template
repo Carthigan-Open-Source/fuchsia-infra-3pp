@@ -1,0 +1,10 @@
+Name: Python
+URL: https://python.org
+Version: @PYTHON_VERSION@
+License: Python Software Foundation License
+License File: LICENSE
+Upstream CIPD package: infra/3pp/tools/cpython3/@PLATFORM@
+Description:
+A version of Python interpreter packaged with a single zip archive to hold
+all standard library files. Input files are taken from the Chromium CIPD
+package listed above.

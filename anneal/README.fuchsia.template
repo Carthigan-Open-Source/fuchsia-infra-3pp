@@ -1,0 +1,12 @@
+Name: anneal
+URL: https://fuchsia.googlesource.com/third_party/github.com/google/anneal
+Version: @VERSION@
+License: MIT, Apache-2.0, BSD-2-Clause
+License File: LICENSE
+Upstream Git: https://github.com/google/anneal
+Description:
+Hermetic Anneal formal-verification frontend (`cargo-anneal` built with
+`--no-default-features` and `anneal-rustc-capture`) bundled with the minimal
+pinned Rust 1.98.0-nightly (f8a08b688 2026-05-30) `rustc` binary,
+`librustc_driver` / `libLLVM` DSOs, and `rust-std` sysroot
+(`<pkg>` acts directly as `--sysroot` with `$ORIGIN/../lib` RUNPATH).

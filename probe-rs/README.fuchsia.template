@@ -1,0 +1,8 @@
+Name: probe-rs
+URL: https://pigweed.googlesource.com/third_party/github/probe-rs/probe-rs
+Version: @VERSION@
+License: MIT, Apache-2.0
+License File: LICENSE
+Upstream Git: https://github.com/probe-rs/probe-rs
+Description:
+A debugging toolset and library for debugging embedded ARM and RISC-V targets on a separate host.

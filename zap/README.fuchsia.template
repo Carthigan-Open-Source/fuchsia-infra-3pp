@@ -1,0 +1,9 @@
+Name: zap
+URL: https://fuchsia.googlesource.com/third_party/github.com/project-chip/zap
+Version: @VERSION@
+License: Apache License 2.0
+License File: LICENSE
+Upstream Git: https://github.com/project-chip/zap
+Description:
+zap configures clusters, attributes and other entities for Matter and ZigbeePro applications.
+

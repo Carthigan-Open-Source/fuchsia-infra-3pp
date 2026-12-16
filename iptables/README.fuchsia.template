@@ -1,0 +1,9 @@
+Name: iptables
+URL: https://fuchsia.googlesource.com/third_party/git.netfilter.org/iptables
+Version: @VERSION@
+License: GNU General Public License (GPL) 2.0
+License File: COPYING
+Upstream Git: https://git.netfilter.org/iptables
+Description:
+iptables binary is used to test iptables features in Starix.
+

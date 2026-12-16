@@ -1,0 +1,8 @@
+Name: socat
+URL: http://www.dest-unreach.org/socat/
+Version: @VERSION@
+License: GPLv2
+License File: LICENSE
+Upstream Git: git://repo.or.cz/socat.git
+Description:
+socat is a relay for bidirectional data transfer between two independent data channels.

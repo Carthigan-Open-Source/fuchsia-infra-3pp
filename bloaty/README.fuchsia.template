@@ -1,0 +1,8 @@
+Name: Bloaty
+URL: https://fuchsia.googlesource.com/third_party/bloaty
+Version: @VERSION@
+License: Apache
+License File: LICENSE
+Upstream Git: https://github.com/google/bloaty
+Description:
+Bloaty: a size profiler for binaries

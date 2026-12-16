@@ -1,0 +1,9 @@
+Name: hexdump
+URL: https://kernel.googlesource.com/pub/scm/utils/util-linux/util-linux
+Version: @VERSION@
+License: GNU General Public License (GPL) 2.0
+License File: LICENSE
+Upstream Git: https://git.kernel.org/pub/scm/utils/util-linux
+Description:
+util-linux is a random collection of Linux utilities.
+
